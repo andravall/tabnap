@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="options_title">TabNap — Settings</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <img class="brand-mark" src="../icons/64.png" width="24" height="24" alt="">
+          <div>
+            <div class="brand-name">TabNap</div>
+            <div class="brand-ver" id="ext-version">Settings</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidenav" aria-label="Settings sections">
+        <a href="#sec-discard" class="nav-link is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Auto Discard</span>
+        </a>
+        <a href="#sec-conditions" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Protection</span>
+        </a>
+        <a href="#sec-exceptions" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Exceptions</span>
+        </a>
+        <a href="#sec-menus" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <span>Controls &amp; Menus</span>
+        </a>
+        <a href="#sec-plugins" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Plug-ins</span>
+        </a>
+        <a href="#sec-system" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>System</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" id="save" class="btn-primary">
+          <span class="dirty-dot" aria-hidden="true"></span>
+          <span data-i18n="options_save">Save Changes</span>
+        </button>
+        <div id="info" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- 1. AUTO DISCARD -->
+      <section class="section" id="sec-discard">
+        <h2 class="section-title" data-i18n="options_discarding_options">Auto Discard</h2>
+
+        <div class="metric-grid">
+          <label class="metric-card" for="period">
+            <span class="metric-label" data-i18n="options_period01_a">Idle timeout</span>
+            <div class="metric-input-wrap">
+              <input type="number" id="period" min="0">
+              <span class="unit">min</span>
+            </div>
+            <span class="metric-hint">0 = off</span>
+          </label>
+
+          <label class="metric-card" for="number">
+            <span class="metric-label" data-i18n="options_period02">Min inactive tabs</span>
+            <div class="metric-input-wrap">
+              <input type="number" id="number" min="0">
+              <span class="unit">tabs</span>
+            </div>
+            <span class="metric-hint">Threshold</span>
+          </label>
+
+          <label class="metric-card" for="max.single.discard">
+            <span class="metric-label" data-i18n="options_period04">Max per batch</span>
+            <div class="metric-input-wrap">
+              <input type="number" id="max.single.discard" min="1">
+              <span class="unit">tabs</span>
+            </div>
+            <span class="metric-hint">Per check</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="row-block">
+            <div class="row">
+              <div class="row-label">
+                <label for="url-based" data-i18n="options_url_based">Only discard matching domains / regex</label>
+                <span class="tooltip-wrap">
+                  <button type="button" class="tooltip-button" popovertarget="tooltip-url-based" popovertargetaction="show" interestfor="tooltip-url-based" aria-label="Help">?</button>
+                  <div class="tooltip-content" id="tooltip-url-based" popover="auto">
+                    <span data-i18n="options_url_based_tooltip" data-i18n-html="true"></span>
+                  </div>
+                </span>
+              </div>
+              <input type="checkbox" id="url-based" class="switch">
+            </div>
+            <textarea rows="2" id="whitelist-url" class="code-area" data-i18n="options_list_domain" data-i18n-value="placeholder"></textarea>
+          </div>
+
+          <div class="row" id="memory">
+            <div class="row-label">
+              <label for="memory-enabled" data-i18n="options_memory">Memory ceiling</label>
+            </div>
+            <div class="row-controls">
+              <div class="inline-num">
+                <input type="number" id="memory-value" min="10">
+                <span class="unit">MB</span>
+              </div>
+              <input type="checkbox" id="memory-enabled" class="switch">
+            </div>
+          </div>
+
+          <label class="row" for="favicon">
+            <span data-i18n="options_favicon">Dim favicon on discarded tabs</span>
+            <input type="checkbox" id="favicon" class="switch">
+          </label>
+
+          <div class="row">
+            <label for="prepends" data-i18n="options_prepends">Title prefix symbol</label>
+            <input type="text" id="prepends" class="text-sm" placeholder="💤">
+          </div>
+
+          <label class="row" for="discard-protected-on-close">
+            <span data-i18n="options_discard_protected_on_close">Discard pinned or grouped tabs on close</span>
+            <input type="checkbox" id="discard-protected-on-close" class="switch">
+          </label>
+
+          <label class="row" for="startup-unpinned">
+            <span data-i18n="options_startup_unpinned">Discard unpinned tabs on startup</span>
+            <input type="checkbox" id="startup-unpinned" class="switch">
+          </label>
+
+          <label class="row" for="startup-pinned">
+            <span data-i18n="options_startup_pinned">Discard pinned tabs on startup</span>
+            <input type="checkbox" id="startup-pinned" class="switch">
+          </label>
+
+          <label class="row" for="startup-release-pinned">
+            <span data-i18n="options_startup_release_pinned">Wake pinned tabs on startup</span>
+            <input type="checkbox" id="startup-release-pinned" class="switch">
+          </label>
+
+          <div class="row">
+            <label for="simultaneous-jobs" data-i18n="options_simultaneous_jobs">Simultaneous discard jobs</label>
+            <input type="number" id="simultaneous-jobs" min="1" class="num-sm">
+          </div>
+
+          <div class="row">
+            <label for="idle-timeout" data-i18n="options_idle_timeout">System idle threshold</label>
+            <div class="inline-num">
+              <input type="number" id="idle-timeout" min="1">
+              <span class="unit">min</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROTECTION CONDITIONS -->
+      <section class="section" id="sec-conditions">
+        <h2 class="section-title" data-i18n="options_discarding_conditions">Protection</h2>
+        <div class="card">
+          <label class="row" for="audio">
+            <span data-i18n="options_audio">Keep tabs playing media</span>
+            <input type="checkbox" id="audio" class="switch ok">
+          </label>
+          <label class="row" for="paused">
+            <span data-i18n="options_paused">Keep tabs with paused media</span>
+            <input type="checkbox" id="paused" class="switch ok">
+          </label>
+          <label class="row" for="pinned">
+            <span data-i18n="options_pinned">Keep pinned tabs</span>
+            <input type="checkbox" id="pinned" class="switch ok">
+          </label>
+          <label class="row" for="split-view">
+            <span data-i18n="options_split_view">Keep active split-view tabs</span>
+            <input type="checkbox" id="split-view" class="switch ok">
+          </label>
+          <label class="row" for="form">
+            <span data-i18n="options_form">Keep tabs with unsaved forms</span>
+            <input type="checkbox" id="form" class="switch ok">
+          </label>
+          <label class="row" id="battery" for="battery_enabled">
+            <span data-i18n="options_battery">Pause while plugged in</span>
+            <input type="checkbox" id="battery_enabled" class="switch ok">
+          </label>
+          <label class="row" for="online">
+            <span data-i18n="options_online">Pause when offline</span>
+            <input type="checkbox" id="online" class="switch ok">
+          </label>
+          <label class="row" for="notification.permission">
+            <span data-i18n="options_notification_permission">Keep tabs with desktop notifications</span>
+            <input type="checkbox" id="notification.permission" class="switch ok">
+          </label>
+          <label class="row" for="idle">
+            <span data-i18n="options_idle">Discard only when computer is idle</span>
+            <input type="checkbox" id="idle" class="switch ok">
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. EXCEPTIONS -->
+      <section class="section" id="sec-exceptions">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="options_exceptions">Exceptions</h2>
+          <span class="tooltip-wrap">
+            <button type="button" class="tooltip-button" popovertarget="tooltip-whitelist" popovertargetaction="show" interestfor="tooltip-whitelist" aria-label="Whitelist syntax">?</button>
+            <div class="tooltip-content" id="tooltip-whitelist" popover="auto">
+              <span data-i18n="options_whitelist_tooltip" data-i18n-html="true"></span>
+            </div>
+          </span>
+        </div>
+        <div class="card">
+          <div class="row-block">
+            <label for="whitelist" class="field-caption" data-i18n="options_whitelist">Never discard matching domains or regex rules</label>
+            <textarea rows="4" id="whitelist" class="code-area" data-i18n="options_list_domain" data-i18n-value="placeholder"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONTROLS & MENUS -->
+      <section class="section" id="sec-menus">
+        <h2 class="section-title" data-i18n="options_menu_visibility">Controls &amp; Menus</h2>
+        <div class="card">
+          <div class="row">
+            <label for="click" data-i18n="options_click">Toolbar click action</label>
+            <select id="click" class="select-ctrl">
+              <option value="click.popup" data-i18n="options_click_popup"></option>
+              <hr>
+              <option value="click.discard-tab" data-i18n="options_click_discard_tab"></option>
+              <option value="click.discard-tabs" data-i18n="options_click_discard_tabs"></option>
+              <option value="click.discard-window" data-i18n="options_click_discard_window"></option>
+              <option value="click.discard-other-windows" data-i18n="options_click_discard_other_windows"></option>
+              <hr>
+              <option value="click.release-tabs" data-i18n="options_click_release_tabs"></option>
+              <option value="click.release-window" data-i18n="options_click_release_window"></option>
+              <option value="click.release-other-windows" data-i18n="options_click_release_other_windows"></option>
+              <hr>
+              <option value="click.toggle-allowed" data-i18n="options_click_toggle_allowed"></option>
+            </select>
+          </div>
+
+          <label class="row" for="tab.context">
+            <span data-i18n="options_tab_context">Tab context menu (Firefox)</span>
+            <input type="checkbox" id="tab.context" class="switch">
+          </label>
+          <label class="row" for="page.context">
+            <span data-i18n="options_page_context">Page context menu</span>
+            <input type="checkbox" id="page.context" class="switch">
+          </label>
+          <label class="row" for="link.context">
+            <span data-i18n="options_link_context">Link "Open in Discarded Tab"</span>
+            <input type="checkbox" id="link.context" class="switch">
+          </label>
+        </div>
+
+        <div class="card matrix-card" id="menu-visibility">
+          <div class="matrix">
+            <div class="matrix-head">
+              <span>Action</span>
+              <span data-i18n="options_popup_view">Popup</span>
+              <span data-i18n="options_context_menu_view">Context</span>
+            </div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_tab"></span><input type="checkbox" id="popup.discard-tab" class="check"><input type="checkbox" id="menu.discard-tab" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_tree"></span><input type="checkbox" id="popup.discard-tree" class="check"><input type="checkbox" id="menu.discard-tree" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_window"></span><input type="checkbox" id="popup.discard-window" class="check"><input type="checkbox" id="menu.discard-window" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_rights"></span><input type="checkbox" id="popup.discard-rights" class="check"><input type="checkbox" id="menu.discard-rights" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_lefts"></span><input type="checkbox" id="popup.discard-lefts" class="check"><input type="checkbox" id="menu.discard-lefts" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_other_windows"></span><input type="checkbox" id="popup.discard-other-windows" class="check"><input type="checkbox" id="menu.discard-other-windows" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_discard_tabs"></span><input type="checkbox" id="popup.discard-tabs" class="check"><input type="checkbox" id="menu.discard-tabs" class="check"></div>
+
+            <div class="matrix-row"><span data-i18n="options_item_release_tab"></span><span></span><input type="checkbox" id="menu.release-tab" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_tree"></span><span></span><input type="checkbox" id="menu.release-tree" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_window"></span><span></span><input type="checkbox" id="menu.release-window" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_rights"></span><span></span><input type="checkbox" id="menu.release-rights" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_lefts"></span><span></span><input type="checkbox" id="menu.release-lefts" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_other_windows"></span><span></span><input type="checkbox" id="menu.release-other-windows" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_release_tabs"></span><span></span><input type="checkbox" id="menu.release-tabs" class="check"></div>
+
+            <div class="matrix-row"><span data-i18n="options_item_close_tab"></span><span></span><input type="checkbox" id="menu.close-tab" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_tree"></span><span></span><input type="checkbox" id="menu.close-tree" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_window"></span><span></span><input type="checkbox" id="menu.close-window" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_rights"></span><span></span><input type="checkbox" id="menu.close-rights" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_lefts"></span><span></span><input type="checkbox" id="menu.close-lefts" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_other_windows"></span><span></span><input type="checkbox" id="menu.close-other-windows" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_close_tabs"></span><span></span><input type="checkbox" id="menu.close-tabs" class="check"></div>
+
+            <div class="matrix-row"><span data-i18n="options_item_keep_tabs_session"></span><span></span><input type="checkbox" id="menu.auto-discardable" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_keep_tabs_allow"></span><span></span><input type="checkbox" id="menu.allow-discardable" class="check"></div>
+            <div class="matrix-row"><span data-i18n="options_item_keep_tabs_whitelist"></span><span></span><input type="checkbox" id="menu.whitelist-domain" class="check"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PLUG-INS -->
+      <section class="section" id="sec-plugins">
+        <h2 class="section-title" data-i18n="options_plugins">Plug-ins</h2>
+        <div class="card">
+          <label class="row is-disabled" for="./plugins/dummy/core.js">
+            <span data-i18n="options_plugin_dummy">Local dummy page replacement (beta)</span>
+            <input type="checkbox" id="./plugins/dummy/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/blank/core.js">
+            <span data-i18n="options_plugin_blank">Blank placeholder for fully discarded windows</span>
+            <input type="checkbox" id="./plugins/blank/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/focus/core.js">
+            <span data-i18n="options_plugin_focus">Never discard tabs in active window</span>
+            <input type="checkbox" id="./plugins/focus/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/next/core.js">
+            <span data-i18n="options_release_next_tab">Auto-wake next tab</span>
+            <input type="checkbox" id="./plugins/next/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/previous/core.js">
+            <span data-i18n="options_release_previous_tab">Auto-wake previous tab</span>
+            <input type="checkbox" id="./plugins/previous/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/new/core.js">
+            <span data-i18n="options_plugin_new">Discard new background tabs after load</span>
+            <input type="checkbox" id="./plugins/new/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/unloaded/core.js">
+            <span data-i18n="options_plugin_unloaded">Discard unloaded tabs on startup</span>
+            <input type="checkbox" id="./plugins/unloaded/core.js" class="switch">
+          </label>
+          <label class="row" for="./plugins/youtube/core.js">
+            <span data-i18n="options_plugin_youtube">Save YouTube timestamp before discard</span>
+            <input type="checkbox" id="./plugins/youtube/core.js" class="switch">
+          </label>
+
+          <!-- Collapsed Tab Groups -->
+          <div class="row-block">
+            <div class="row">
+              <label for="./plugins/group-collapse/core.js" data-i18n="options_plugin_group_collapse01">Discard collapsed tab groups</label>
+              <input type="checkbox" id="./plugins/group-collapse/core.js" class="switch">
+            </div>
+            <div class="sub-controls">
+              <div class="inline-num">
+                <span class="unit">After</span>
+                <input type="number" id="group-collapse.period" min="0">
+                <span class="unit">min</span>
+              </div>
+              <select id="group-collapse.exceptions" class="select-ctrl">
+                <option value="whitelist" data-i18n="options_plugin_group_collapse_exceptions_whitelist"></option>
+                <option value="standard" data-i18n="options_plugin_group_collapse_exceptions_standard"></option>
+                <option value="none" data-i18n="options_plugin_group_collapse_exceptions_none"></option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Auto-Trash -->
+          <div class="row-block">
+            <div class="row">
+              <label for="./plugins/trash/core.js" data-i18n="options_plugin_trash01">Auto-close old discarded tabs</label>
+              <div class="row-controls">
+                <div class="inline-num">
+                  <input type="number" id="trash.period" min="0">
+                  <span class="unit" data-i18n="options_plugin_trash02">hrs</span>
+                </div>
+                <input type="checkbox" id="./plugins/trash/core.js" class="switch">
+              </div>
+            </div>
+            <div class="sub-stack">
+              <div class="row-label">
+                <label for="trash.whitelist-url" class="field-caption" data-i18n="options_plugin_trash_whitelist">Only trash matching URLs</label>
+                <span class="tooltip-wrap">
+                  <button type="button" class="tooltip-button" popovertarget="tooltip-trash-whitelist" popovertargetaction="show" interestfor="tooltip-trash-whitelist" aria-label="Trash rules help">?</button>
+                  <div class="tooltip-content" id="tooltip-trash-whitelist" popover="auto">
+                    <span data-i18n="options_plugin_trash_whitelist_tooltip" data-i18n-html="true"></span>
+                  </div>
+                </span>
+              </div>
+              <textarea rows="2" id="trash.whitelist-url" class="code-area" data-i18n="options_list_trash" data-i18n-value="placeholder"></textarea>
+              <label class="sub-check" for="trash.unloaded">
+                <input type="checkbox" id="trash.unloaded" class="check">
+                <span data-i18n="options_plugin_trash_unloaded">Include unloaded tabs</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Force Discard -->
+          <div class="row-block">
+            <div class="row">
+              <label for="./plugins/force/core.js" data-i18n="options_plugin_force">Immediately discard hostnames when inactive</label>
+              <input type="checkbox" id="./plugins/force/core.js" class="switch">
+            </div>
+            <textarea rows="2" id="force.hostnames" class="code-area" data-i18n="options_list" data-i18n-value="placeholder"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SYSTEM -->
+      <section class="section" id="sec-system">
+        <h2 class="section-title" data-i18n="options_misc">System</h2>
+        <div class="card">
+          <label class="row" for="log">
+            <span data-i18n="options_log">Debug logs</span>
+            <input type="checkbox" id="log" class="switch">
+          </label>
+          <label class="row" for="go-hidden">
+            <span data-i18n="options_go_hidden">Discard hidden tabs</span>
+            <input type="checkbox" id="go-hidden" class="switch">
+          </label>
+        </div>
+
+        <div class="utility-bar">
+          <div class="utility-group">
+            <button type="button" id="import" class="btn-secondary" data-i18n="options_import">Import</button>
+            <button type="button" id="export" class="btn-secondary" data-i18n="options_export">Export</button>
+            <button type="button" id="reset" class="btn-danger" data-i18n="options_reset">Factory Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

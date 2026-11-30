@@ -1,0 +1,546 @@
+{
+    "app_description": {
+        "message": "Augmente la vitesse du navigateur et libère de la mémoire lorsque de nombreux onglets sont ouverts",
+        "description": ""
+    },
+    "options_title": {
+        "message": "Page d'options :: Auto Tab Discard",
+        "description": ""
+    },
+    "options_list": {
+        "message": "Liste d'hôtes séparés par des virgules",
+        "description": ""
+    },
+    "options_list_trash": {
+        "message": "Liste d'hôtes séparés par des virgules, laissez vide pour tous",
+        "description": ""
+    },
+    "options_discarding_options": {
+        "message": "Options de désactivation",
+        "description": ""
+    },
+    "options_period01_a": {
+        "message": "Désactiver les onglets inactifs après ",
+        "description": ""
+    },
+    "options_period02": {
+        "message": "minutes (zéro pour désactiver) lorsque le nombre d'onglets inactifs dépasse ",
+        "description": ""
+    },
+    "options_period04": {
+        "message": "Nombre maximal d'onglets à considérer par demande automatisé de désactivation",
+        "description": ""
+    },
+    "options_url_based": {
+        "message": "Désactiver uniquement les noms d'hôtes inactifs suivants ou selon les expressions régulières suivantes",
+        "description": ""
+    },
+    "options_tab_context": {
+        "message": "Afficher les éléments de désactivation dans le menu contextuel de l'onglet (si pris en charge)",
+        "description": ""
+    },
+    "options_page_context": {
+        "message": "Afficher les éléments de désactivation dans le menu contextuel de la page",
+        "description": ""
+    },
+    "options_link_context": {
+        "message": "Afficher l'élément « Ouvrir dans un nouvel onglet désactivé » dans le menu contextuel d'un lien",
+        "description": ""
+    },
+    "options_favicon": {
+        "message": "Changer le favicon des onglets suspendus (si possible)",
+        "description": ""
+    },
+    "options_prepends": {
+        "message": "Précéder les onglets désactivés d'un symbole (par ex. 💤 ou ⏻︎) (si possible)",
+        "description": ""
+    },
+    "options_startup_unpinned": {
+        "message": "Désactiver tous les onglets non-épinglés au démarrage du navigateur ou de l'extension",
+        "description": ""
+    },
+    "options_startup_pinned": {
+        "message": "Désactiver tous les onglets épinglés au démarrage du navigateur ou de l'extension",
+        "description": ""
+    },
+    "options_startup_release_pinned": {
+        "message": "Activer tous les onglets épinglés au démarrage du navigateur ou de l'extension",
+        "description": ""
+    },
+    "options_release_next_tab": {
+        "message": "Activer l'onglet suivant (onglet à droite de l'onglet actif)",
+        "description": ""
+    },
+    "options_release_previous_tab": {
+        "message": "Suspendre la désactivation de l'onglet précédent (onglet à la gauche de l'onglet actif)",
+        "description": ""
+    },
+    "options_memory": {
+        "message": "Désactiver un onglet en arrière-plan si son usage de la mémoire (totalJSHeapSize) excède (en Mo)",
+        "description": ""
+    },
+    "options_discarding_conditions": {
+        "message": "Conditions de désactivation",
+        "description": ""
+    },
+    "options_audio": {
+        "message": "Ne pas désactiver un onglet quand un média est joué",
+        "description": ""
+    },
+    "options_paused": {
+        "message": "Ne pas désactiver un onglet lorsqu'un lecteur multimédia est en pause",
+        "description": ""
+    },
+    "options_pinned": {
+        "message": "Ne pas désactiver un onglet quand il est épinglé",
+        "description": ""
+    },
+    "options_split_view": {
+        "message": "Ne pas désactiver un onglet s'il est dans une vue divisée et que l'un des onglets de la division est actif",
+        "description": ""
+    },
+    "options_form": {
+        "message": "Ne pas désactiver un onglet quand un formulaire rempli n'a pas encore été envoyé",
+        "description": ""
+    },
+    "options_battery": {
+        "message": "Ne pas désactiver les onglets quand l'ordinateur est branché sur secteur",
+        "description": ""
+    },
+    "options_online": {
+        "message": "Ne pas désactiver les onglets quand il n'y a pas de connexion Internet et que l'onglet n'est pas en cache",
+        "description": ""
+    },
+    "options_notification_permission": {
+        "message": "Ne pas désactiver un onglet s'il peut afficher des notifications de bureau",
+        "description": ""
+    },
+    "options_idle": {
+        "message": "Ne pas désactiver un onglet quand il n'est pas en état de « veille »",
+        "description": ""
+    },
+    "options_idle_timeout": {
+        "message": "Temps d'inactivité pour déterminer si l'ordinateur est dans un état de veille ou non (en minutes)",
+        "description": ""
+    },
+    "options_exceptions": {
+        "message": "Exceptions",
+        "description": ""
+    },
+    "options_whitelist": {
+        "message": "Les onglets avec les domaines ou vérifiant les expressions régulières suivants ne seront pas désactivés :",
+        "description": ""
+    },
+    "options_left_click": {
+        "message": "Barre d'outils action click_gauche",
+        "description": ""
+    },
+    "options_click_popup": {
+        "message": "Ouvrir une pop-up",
+        "description": ""
+    },
+    "options_click_discard_tab": {
+        "message": "Désactiver l'onglet",
+        "description": ""
+    },
+    "options_click_discard_tabs": {
+        "message": "Désactiver tous les autres onglets",
+        "description": ""
+    },
+    "options_click_release_tabs": {
+        "message": "Activer tous les autres onglets",
+        "description": ""
+    },
+    "options_click_discard_window": {
+        "message": "Désactiver les autres onglets dans cette fenêtre",
+        "description": ""
+    },
+    "options_click_release_window": {
+        "message": "Activer les autres onglets de cette fenêtre",
+        "description": ""
+    },
+    "options_click_discard_other_windows": {
+        "message": "Désactiver les onglets dans les autres fenêtres",
+        "description": ""
+    },
+    "options_click_release_other_windows": {
+        "message": "Activer les onglets dans les autres fenêtres",
+        "description": ""
+    },
+    "options_click_toggle_allowed": {
+        "message": "Alterner l'option « Conserver cet onglet pour cette session »",
+        "description": ""
+    },
+    "options_misc": {
+        "message": "Autres",
+        "description": ""
+    },
+    "options_plugins": {
+        "message": "Greffons",
+        "description": ""
+    },
+    "options_plugin_dummy": {
+        "message": "Quand désactivé, remplacer la page avec une alternative factice locale (bêta) ",
+        "description": ""
+    },
+    "options_plugin_blank": {
+        "message": "Ouvrir une page blanche temporaire quand tous les onglets d'une fenêtre inactive sont désactivés (pour pouvoir désactiver l'onglet actif de cette fenêtre)",
+        "description": ""
+    },
+    "options_plugin_focus": {
+        "message": "Suspendre la désactivation de tous les onglets dans la fenêtre active. Si activé, aucun onglet dans la fenêtre active ne sera désactivé.",
+        "description": ""
+    },
+    "options_plugin_unloaded": {
+        "message": "Désactiver tous les onglets non chargés au démarrage du navigateur. Cette méthode désactive presque tous les onglets inactifs.",
+        "description": ""
+    },
+    "options_plugin_trash01": {
+        "message": "Supprimer définitivement (fermer) les anciens onglets désactivés s'ils sont inactifs pendant",
+        "description": ""
+    },
+    "options_plugin_trash02": {
+        "message": "heures",
+        "description": ""
+    },
+    "options_plugin_trash_unloaded": {
+        "message": "Considérer également les anciens onglets non chargés",
+        "description": ""
+    },
+    "options_plugin_trash_whitelist": {
+        "message": "Ne supprimer que les onglets correspondant aux modèles d'URL suivants",
+        "description": ""
+    },
+    "options_plugin_force": {
+        "message": "Désactiver immédiatement les noms d'hôtes suivants quand leur onglet n'est pas actif",
+        "description": ""
+    },
+    "options_plugin_new": {
+        "message": "Désactiver tous les nouveaux onglets inactifs après leur chargement",
+        "description": ""
+    },
+    "options_plugin_youtube": {
+        "message": "Enregistrer l'horodatage de YouTube avant la désactivation",
+        "description": ""
+    },
+    "options_log": {
+        "message": "Afficher les logs (uniquement pour le débogage)",
+        "description": ""
+    },
+    "options_go_hidden": {
+        "message": "Suspendre un onglet s'il est caché",
+        "description": ""
+    },
+    "options_simultaneous_jobs": {
+        "message": "Nombre de suspensions simultanés autorisés",
+        "description": ""
+    },
+    "options_faqs": {
+        "message": "Ouvrir la page FAQ lors des mises à jour",
+        "description": ""
+    },
+    "options_reset": {
+        "message": "Remise à zéro des données",
+        "description": ""
+    },
+    "options_import": {
+        "message": "Importer les paramètres",
+        "description": ""
+    },
+    "options_export": {
+        "message": "Exporter les paramètres",
+        "description": ""
+    },
+    "options_save": {
+        "message": "Sauvegarder les options",
+        "description": ""
+    },
+    "options_save_msg": {
+        "message": "Options enregistrées",
+        "description": ""
+    },
+    "options_support": {
+        "message": "Soutenir le développement",
+        "description": ""
+    },
+    "options_favicon_delay": {
+        "message": "Délai d'apparition du favicon de désactivation (en millisecondes)",
+        "description": ""
+    },
+    "options_read_more": {
+        "message": "(En savoir plus ici)",
+        "description": ""
+    },
+    "options_save_notice": {
+        "message": "N'oubliez pas de cliquer sur le bouton \"Enregistrer les options\" en bas de cette page une fois vos modifications terminées.",
+        "description": ""
+    },
+    "options_rate_desc": {
+        "message": "Si vous souhaitez noter l'extension, cliquez sur",
+        "description": ""
+    },
+    "options_rate_btn": {
+        "message": "Noter",
+        "description": ""
+    },
+    "options_managed_1": {
+        "message": "Cette extension peut utiliser un stockage géré, permettant aux administrateurs de domaine de préconfigurer les préférences.",
+        "description": ""
+    },
+    "options_managed_2": {
+        "message": "En savoir plus ici.",
+        "description": ""
+    },
+    "popup_discard_tab": {
+        "message": "Désactiver l'onglet",
+        "description": ""
+    },
+    "popup_discard_tree": {
+        "message": "Suspendre le groupe d'onglets",
+        "description": ""
+    },
+    "popup_discard_tabs": {
+        "message": "Désactiver tous les autres onglets",
+        "description": ""
+    },
+    "popup_discard_window": {
+        "message": "Désactiver les autres onglets dans cette fenêtre",
+        "description": ""
+    },
+    "popup_discard_rights": {
+        "message": "Désactiver les onglets à droite",
+        "description": ""
+    },
+    "popup_discard_lefts": {
+        "message": "Désactiver les onglets à gauche",
+        "description": ""
+    },
+    "popup_discard_other_windows": {
+        "message": "Désactiver les onglets dans les autres fenêtres",
+        "description": ""
+    },
+    "popup_move_previous": {
+        "message": "Onglet gauche",
+        "description": ""
+    },
+    "popup_move_previous_title": {
+        "message": "Aller à l'onglet actif précédent",
+        "description": ""
+    },
+    "popup_close": {
+        "message": "Fermer l'onglet",
+        "description": ""
+    },
+    "popup_close_title": {
+        "message": "Fermer l'onglet actuel et passer à l'onglet actif précédent",
+        "description": ""
+    },
+    "popup_move_next": {
+        "message": "Onglet droite",
+        "description": ""
+    },
+    "popup_move_next_title": {
+        "message": "Aller à l'onglet actif suivant",
+        "description": ""
+    },
+    "popup_whitelist_desc": {
+        "message": "Conserver les onglets pour ce site",
+        "description": ""
+    },
+    "popup_whitelist_always": {
+        "message": "Toujours",
+        "description": ""
+    },
+    "popup_whitelist_always_title": {
+        "message": "Cliquer pour ajouter un nom d'hôte à la liste d'exceptions. Maj + Clic pour ajouter cette URL précise à la liste d'exceptions",
+        "description": ""
+    },
+    "popup_whitelist_session": {
+        "message": "Session",
+        "description": ""
+    },
+    "popup_allowed": {
+        "message": "Conserver l'onglet pour cette session",
+        "description": ""
+    },
+    "popup_open_options": {
+        "message": "Options",
+        "description": ""
+    },
+    "popup_release": {
+        "message": "Suspendre la désactivation. Pour outrepasser le contenu en cache, utiliser Maj + Clic",
+        "description": ""
+    },
+    "popup_shift_hint": {
+        "message": "Utiliser la touche Maj pour ignore les exceptions",
+        "description": ""
+    },
+    "popup_tmp_disable": {
+        "message": "Désactiver globalement la désactivation automatique pendant",
+        "description": ""
+    },
+    "popup_tmp_0": {
+        "message": "Désactivé",
+        "description": ""
+    },
+    "popup_tmp_1": {
+        "message": "1 heure",
+        "description": ""
+    },
+    "popup_tmp_6": {
+        "message": "6 heures",
+        "description": ""
+    },
+    "popup_tmp_12": {
+        "message": "12 heures",
+        "description": ""
+    },
+    "popup_tmp_24": {
+        "message": "1 jour",
+        "description": ""
+    },
+    "bg_no_active_tab": {
+        "message": "Aucun onglet actif n'est présent",
+        "description": ""
+    },
+    "bg_msg_1": {
+        "message": "la désactivation automatique est désactivée pour cet onglet",
+        "description": ""
+    },
+    "bg_msg_2": {
+        "message": "La désactivation automatique est désactivée pour le moment",
+        "description": ""
+    },
+    "menu_discard_tab": {
+        "message": "Désactiver l'onglet",
+        "description": ""
+    },
+    "menu_discard_tree": {
+        "message": "Suspendre le groupe d'onglets",
+        "description": ""
+    },
+    "menu_discard_menu": {
+        "message": "Désactiver les onglets dans cette fenêtre",
+        "description": ""
+    },
+    "menu_discard_tabs": {
+        "message": "Désactiver tous les autres onglets",
+        "description": ""
+    },
+    "menu_discard_rights": {
+        "message": "Désactiver les onglets à droite",
+        "description": ""
+    },
+    "menu_discard_lefts": {
+        "message": "Désactiver les onglets à gauche",
+        "description": ""
+    },
+    "menu_discard_window": {
+        "message": "Désactiver les autres onglets",
+        "description": ""
+    },
+    "menu_discard_other_windows": {
+        "message": "Désactiver les onglets dans les autres fenêtres",
+        "description": ""
+    },
+    "menu_extra": {
+        "message": "Conserver les onglets",
+        "description": ""
+    },
+    "menu_whitelist_domain": {
+        "message": "Toujours conserver les onglets pour ce site",
+        "description": ""
+    },
+    "menu_open_tab_then_discard": {
+        "message": "Ouvrir dans un nouvel onglet désactivé",
+        "description": ""
+    },
+    "menu_move_previous": {
+        "message": "Déplacer vers l'onglet de gauche",
+        "description": ""
+    },
+    "menu_move_next": {
+        "message": "Déplacer vers l'onglet de droite",
+        "description": ""
+    },
+    "menu_close": {
+        "message": "Fermer l'onglet",
+        "description": ""
+    },
+    "menu_msg1": {
+        "message": "est ajouté à la liste blanche permanente",
+        "description": ""
+    },
+    "menu_msg5": {
+        "message": "est retiré de la liste blanche permanente",
+        "description": ""
+    },
+    "menu_msg4": {
+        "message": "est ajouté à la liste blanche de la session",
+        "description": ""
+    },
+    "menu_msg6": {
+        "message": "est retiré de la liste blanche de la session",
+        "description": ""
+    },
+    "menu_msg2": {
+        "message": "le protocole n'est pas pris en charge",
+        "description": ""
+    },
+    "menu_msg3": {
+        "message": "Ne peu pas suspendre un onglet lorsqu'il est actif",
+        "description": ""
+    },
+    "cmd_discard_tab": {
+        "message": "Désactiver l'onglet",
+        "description": ""
+    },
+    "cmd_discard_tree": {
+        "message": "Désactiver le groupe d'onglets",
+        "description": ""
+    },
+    "cmd_discard_tabs": {
+        "message": "Désactiver tous les autres onglets",
+        "description": ""
+    },
+    "cmd_discard_rights": {
+        "message": "Désactiver les onglets à droite",
+        "description": ""
+    },
+    "cmd_discard_lefts": {
+        "message": "Désactiver les onglets à gauche",
+        "description": ""
+    },
+    "cmd_discard_window": {
+        "message": "Désactiver les autres onglets dans cette fenêtre",
+        "description": ""
+    },
+    "cmd_discard_other_windows": {
+        "message": "Désactiver les onglets dans les autres fenêtres",
+        "description": ""
+    },
+    "cmd_whitelist_domain": {
+        "message": "Toujours conserver les onglets pour ce site",
+        "description": ""
+    },
+    "cmd_move_previous": {
+        "message": "Déplacer vers l'onglet de gauche",
+        "description": ""
+    },
+    "cmd_move_next": {
+        "message": "Déplacer vers l'onglet de droite",
+        "description": ""
+    },
+    "cmd_close": {
+        "message": "Fermer l'onglet",
+        "description": ""
+    },
+    "blank_msg": {
+        "message": "Tous les onglets de cette fenêtre sont désactivés ! Cliquer n'importe où pour fermer cet onglet.",
+        "description": ""
+    },
+    "blank_header": {
+        "message": "(Fenêtre désactivée)",
+        "description": ""
+    }
+}

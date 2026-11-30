@@ -1,0 +1,546 @@
+{
+    "app_description": {
+        "message": "Aumente a velocidade do navegador e reduza a carga de memória quando você tiver várias abas abertas.",
+        "description": ""
+    },
+    "options_title": {
+        "message": "Página de Opções :: Auto Tab Discard",
+        "description": ""
+    },
+    "options_list": {
+        "message": "Lista de nomes de host separados por vírgulas",
+        "description": ""
+    },
+    "options_list_trash": {
+        "message": "Lista de nomes de host separados por vírgulas, deixe em branco para todos",
+        "description": ""
+    },
+    "options_discarding_options": {
+        "message": "Opções de descarte",
+        "description": ""
+    },
+    "options_period01_a": {
+        "message": "Descartar abas inativas depois de",
+        "description": ""
+    },
+    "options_period02": {
+        "message": "minutos (zero para desabilitar) quando o número de abas inativas exceder",
+        "description": ""
+    },
+    "options_period04": {
+        "message": "Número máximo de abas para conferir para descartar em uma única solicitação automática de descarte",
+        "description": ""
+    },
+    "options_url_based": {
+        "message": "Descartar apenas os seguintes nomes de host inativos ou expressões regulares",
+        "description": ""
+    },
+    "options_tab_context": {
+        "message": "Exibir opções para descartar no menu de contexto da aba (se suportado)",
+        "description": ""
+    },
+    "options_page_context": {
+        "message": "Exibir opções para descartar no menu de contexto da página (se suportado)",
+        "description": ""
+    },
+    "options_link_context": {
+        "message": "Exibir o item \"Abrir link em uma nova aba descartada\" no menu de contexto dos links",
+        "description": ""
+    },
+    "options_favicon": {
+        "message": "Alterar o favicon de abas descartadas (se possível)",
+        "description": ""
+    },
+    "options_prepends": {
+        "message": "Prefixar um símbolo nas abas descartadas (p. ex. 💤 or ⏻︎) (se possível)",
+        "description": ""
+    },
+    "options_startup_unpinned": {
+        "message": "Descartar todas as abas não fixadas na inicialização do navegador ou da extensão",
+        "description": ""
+    },
+    "options_startup_pinned": {
+        "message": "Descartar todas as abas fixadas na inicialização do navegador ou da extensão",
+        "description": ""
+    },
+    "options_startup_release_pinned": {
+        "message": "Liberar o estado de descarte de todas as guias fixadas na inicialização do navegador ou da extensão",
+        "description": ""
+    },
+    "options_release_next_tab": {
+        "message": "Liberar o descarte da próxima aba (a direita da aba ativa)",
+        "description": ""
+    },
+    "options_release_previous_tab": {
+        "message": "Liberar o descarte da aba anterior (a esquerda da aba ativa)",
+        "description": ""
+    },
+    "options_memory": {
+        "message": "Descartar uma aba em segundo plano se seu uso de memória (totalJSHeapSize) exceder (em MB)",
+        "description": ""
+    },
+    "options_discarding_conditions": {
+        "message": "Condições de descarte",
+        "description": ""
+    },
+    "options_audio": {
+        "message": "Não descartar uma aba enquanto houver reprodução de mídia",
+        "description": ""
+    },
+    "options_paused": {
+        "message": "Não descartar uma aba quando houver um player de mídia pausado",
+        "description": ""
+    },
+    "options_pinned": {
+        "message": "Não descartar uma aba quando ela estiver fixada",
+        "description": ""
+    },
+    "options_split_view": {
+        "message": "Não descartar uma aba se ela estiver em uma exibição dividida e qualquer uma das abas da divisão estiver focada",
+        "description": ""
+    },
+    "options_form": {
+        "message": "Não descartar uma aba quando mudanças num formulário ainda não foram enviadas",
+        "description": ""
+    },
+    "options_battery": {
+        "message": "Não descartar abas quando o computador estiver conectado a uma fonte de energia",
+        "description": ""
+    },
+    "options_online": {
+        "message": "Não descartar abas quando não houver conexão com a internet e a aba não estiver armazenada em cache",
+        "description": ""
+    },
+    "options_notification_permission": {
+        "message": "Não descartar uma aba se ela puder exibir notificações na área de trabalho",
+        "description": ""
+    },
+    "options_idle": {
+        "message": "Não descartar abas se o computador não estiver no estado 'ocioso'",
+        "description": ""
+    },
+    "options_idle_timeout": {
+        "message": "Intervalo de inatividade para determinar se o computador está em estado ocioso ou não (em minutos)",
+        "description": ""
+    },
+    "options_exceptions": {
+        "message": "Exceções",
+        "description": ""
+    },
+    "options_whitelist": {
+        "message": "Abas com os seguintes nomes de host ou expressões regulares não serão descartadas:",
+        "description": ""
+    },
+    "options_left_click": {
+        "message": "Ação ao clicar com o botão esquerdo na barra de ferramentas",
+        "description": ""
+    },
+    "options_click_popup": {
+        "message": "Abrir popup",
+        "description": ""
+    },
+    "options_click_discard_tab": {
+        "message": "Descartar aba",
+        "description": ""
+    },
+    "options_click_discard_tabs": {
+        "message": "Descartar todas as outras abas",
+        "description": ""
+    },
+    "options_click_release_tabs": {
+        "message": "Liberar Todas as Outras Abas",
+        "description": ""
+    },
+    "options_click_discard_window": {
+        "message": "Descartar outras abas nesta janela",
+        "description": ""
+    },
+    "options_click_release_window": {
+        "message": "Liberar Outras Abas nesta Janela",
+        "description": ""
+    },
+    "options_click_discard_other_windows": {
+        "message": "Descartar abas em outras janelas",
+        "description": ""
+    },
+    "options_click_release_other_windows": {
+        "message": "Liberar Abas em Outras Janelas",
+        "description": ""
+    },
+    "options_click_toggle_allowed": {
+        "message": "Alternar a opção 'Manter esta aba para esta sessão'",
+        "description": ""
+    },
+    "options_misc": {
+        "message": "Diversos",
+        "description": ""
+    },
+    "options_plugins": {
+        "message": "Plug-ins",
+        "description": ""
+    },
+    "options_plugin_dummy": {
+        "message": "Ao descartar, substitua a pagina por uma página fícticia local (beta)",
+        "description": ""
+    },
+    "options_plugin_blank": {
+        "message": "Abra uma página em branco temporariamente quando todas as abas em uma janela intativa forem descartadas (para poder descartar a aba ativa nessa janela)",
+        "description": ""
+    },
+    "options_plugin_focus": {
+        "message": "Desabilitar o descarte de todas as abas na janela ativa. Se ativo, nenhuma aba na janela ativa será descartada.",
+        "description": ""
+    },
+    "options_plugin_unloaded": {
+        "message": "Descartar todas as abas não carregadas ao iniciar o navegador. Este método descarta quase todas as abas inativas.",
+        "description": ""
+    },
+    "options_plugin_trash01": {
+        "message": "Apagar permanentemente (remover) abas antigas descartadas se estiverem inativas por",
+        "description": ""
+    },
+    "options_plugin_trash02": {
+        "message": "horas",
+        "description": ""
+    },
+    "options_plugin_trash_unloaded": {
+        "message": "Além disso, considerar abas antigas não carregadas",
+        "description": ""
+    },
+    "options_plugin_trash_whitelist": {
+        "message": "Somente excluir abas que correspondam aos seguintes padrões de URL",
+        "description": ""
+    },
+    "options_plugin_force": {
+        "message": "Descartar imediatamente os seguintes nomes de host quando sua aba não estiver ativa",
+        "description": ""
+    },
+    "options_plugin_new": {
+        "message": "Descartar todas as novas abas inativas depois que forem carregadas",
+        "description": ""
+    },
+    "options_plugin_youtube": {
+        "message": "Armazenar o carimbo de data/hora do YouTube antes do descarte",
+        "description": ""
+    },
+    "options_log": {
+        "message": "Exibir registros (apenas para fins de depuração)",
+        "description": ""
+    },
+    "options_go_hidden": {
+        "message": "Descartar aba se ela estiver oculta",
+        "description": ""
+    },
+    "options_simultaneous_jobs": {
+        "message": "Número de trabalhos simultâneos de descarte permitidos",
+        "description": ""
+    },
+    "options_faqs": {
+        "message": "Abrir a página de perguntas frequentes ao atualizar",
+        "description": ""
+    },
+    "options_reset": {
+        "message": "Restauração de fábrica",
+        "description": ""
+    },
+    "options_import": {
+        "message": "Importar configurações",
+        "description": ""
+    },
+    "options_export": {
+        "message": "Exportar configurações",
+        "description": ""
+    },
+    "options_save": {
+        "message": "Salvar opções",
+        "description": ""
+    },
+    "options_save_msg": {
+        "message": "Opções salvas",
+        "description": ""
+    },
+    "options_support": {
+        "message": "Apoiar o desenvolvimento",
+        "description": ""
+    },
+    "options_favicon_delay": {
+        "message": "Atraso para pintar o favicon descartado (em milissegundos)",
+        "description": ""
+    },
+    "options_read_more": {
+        "message": "(Leia mais aqui)",
+        "description": ""
+    },
+    "options_save_notice": {
+        "message": "Certifique-se de clicar no botão \"Salvar opções\" na parte inferior desta página depois de terminar as alterações.",
+        "description": ""
+    },
+    "options_rate_desc": {
+        "message": "Se quiser avaliar a extensão, clique em",
+        "description": ""
+    },
+    "options_rate_btn": {
+        "message": "Avaliar",
+        "description": ""
+    },
+    "options_managed_1": {
+        "message": "Esta extensão tem a capacidade de usar armazenamento gerenciado, permitindo que administradores de domínio pré-configuram preferências.",
+        "description": ""
+    },
+    "options_managed_2": {
+        "message": "Leia mais aqui.",
+        "description": ""
+    },
+    "popup_discard_tab": {
+        "message": "Descartar aba",
+        "description": ""
+    },
+    "popup_discard_tree": {
+        "message": "Descartar grupo de abas",
+        "description": ""
+    },
+    "popup_discard_tabs": {
+        "message": "Descartar todas as outras abas",
+        "description": ""
+    },
+    "popup_discard_window": {
+        "message": "Descartar outras abas nesta janela",
+        "description": ""
+    },
+    "popup_discard_rights": {
+        "message": "Descartar abas à direita",
+        "description": ""
+    },
+    "popup_discard_lefts": {
+        "message": "Descartar abas à esquerda",
+        "description": ""
+    },
+    "popup_discard_other_windows": {
+        "message": "Descartar abas em outras janelas",
+        "description": ""
+    },
+    "popup_move_previous": {
+        "message": "Aba à esquerda",
+        "description": ""
+    },
+    "popup_move_previous_title": {
+        "message": "Ir para a aba ativa anterior",
+        "description": ""
+    },
+    "popup_close": {
+        "message": "Fechar aba",
+        "description": ""
+    },
+    "popup_close_title": {
+        "message": "Fechar a aba atual e alternar para a aba ativa anterior",
+        "description": ""
+    },
+    "popup_move_next": {
+        "message": "Aba à direita",
+        "description": ""
+    },
+    "popup_move_next_title": {
+        "message": "Ir para a próxima aba ativa",
+        "description": ""
+    },
+    "popup_whitelist_desc": {
+        "message": "Manter abas para este site",
+        "description": ""
+    },
+    "popup_whitelist_always": {
+        "message": "Sempre",
+        "description": ""
+    },
+    "popup_whitelist_always_title": {
+        "message": "Clique para adicionar o nome de host à  lista de exceções. Shift + Clique para adicionar a URL exata à lista de exceções.",
+        "description": ""
+    },
+    "popup_whitelist_session": {
+        "message": "Sessão",
+        "description": ""
+    },
+    "popup_allowed": {
+        "message": "Manter esta aba para esta sessão",
+        "description": ""
+    },
+    "popup_open_options": {
+        "message": "Opções",
+        "description": ""
+    },
+    "popup_release": {
+        "message": "Remover o descarte. Para ignorar o conteúdo em cache, use Shift + Clique",
+        "description": ""
+    },
+    "popup_shift_hint": {
+        "message": "Utilize a tecla Shift para ignorar exceções",
+        "description": ""
+    },
+    "popup_tmp_disable": {
+        "message": "Desabilitar o descarte automático globalmente por",
+        "description": ""
+    },
+    "popup_tmp_0": {
+        "message": "Desativado",
+        "description": ""
+    },
+    "popup_tmp_1": {
+        "message": "1 hora",
+        "description": ""
+    },
+    "popup_tmp_6": {
+        "message": "6 horas",
+        "description": ""
+    },
+    "popup_tmp_12": {
+        "message": "12 horas",
+        "description": ""
+    },
+    "popup_tmp_24": {
+        "message": "1 dia",
+        "description": ""
+    },
+    "bg_no_active_tab": {
+        "message": "Nenhuma aba ativa está presente",
+        "description": ""
+    },
+    "bg_msg_1": {
+        "message": "o descarte automático está desabilitado para esta aba",
+        "description": ""
+    },
+    "bg_msg_2": {
+        "message": "O descarte automático está desabilitado por enquanto",
+        "description": ""
+    },
+    "menu_discard_tab": {
+        "message": "Descartar aba",
+        "description": ""
+    },
+    "menu_discard_tree": {
+        "message": "Descartar grupo de abas",
+        "description": ""
+    },
+    "menu_discard_menu": {
+        "message": "Descartar abas nesta janela",
+        "description": ""
+    },
+    "menu_discard_tabs": {
+        "message": "Descartar todas as outras abas",
+        "description": ""
+    },
+    "menu_discard_rights": {
+        "message": "Descartar abas à direita",
+        "description": ""
+    },
+    "menu_discard_lefts": {
+        "message": "Descartar abas à esquerda",
+        "description": ""
+    },
+    "menu_discard_window": {
+        "message": "Descartar outras abas",
+        "description": ""
+    },
+    "menu_discard_other_windows": {
+        "message": "Descartar abas em outras janelas",
+        "description": ""
+    },
+    "menu_extra": {
+        "message": "Manter abas",
+        "description": ""
+    },
+    "menu_whitelist_domain": {
+        "message": "Sempre manter abas para este site",
+        "description": ""
+    },
+    "menu_open_tab_then_discard": {
+        "message": "Abrir link em uma nova aba descartada",
+        "description": ""
+    },
+    "menu_move_previous": {
+        "message": "Mover para a aba a esquerda",
+        "description": ""
+    },
+    "menu_move_next": {
+        "message": "Mover para a aba a direita",
+        "description": ""
+    },
+    "menu_close": {
+        "message": "Fechar aba",
+        "description": ""
+    },
+    "menu_msg1": {
+        "message": "é adicionado à lista de permissões permanente",
+        "description": ""
+    },
+    "menu_msg5": {
+        "message": "é removido da lista de permissões permanente",
+        "description": ""
+    },
+    "menu_msg4": {
+        "message": "é adicionado à lista de permissões da sessão",
+        "description": ""
+    },
+    "menu_msg6": {
+        "message": "é removido da lista de permissões da sessão",
+        "description": ""
+    },
+    "menu_msg2": {
+        "message": "o protocolo não é suportado",
+        "description": ""
+    },
+    "menu_msg3": {
+        "message": "Não é possível descartar uma aba quando ela está ativa",
+        "description": ""
+    },
+    "cmd_discard_tab": {
+        "message": "Descartar aba",
+        "description": ""
+    },
+    "cmd_discard_tree": {
+        "message": "Descartar grupo de abas",
+        "description": ""
+    },
+    "cmd_discard_tabs": {
+        "message": "Descartar todas as outras abas",
+        "description": ""
+    },
+    "cmd_discard_rights": {
+        "message": "Descartar abas à direita",
+        "description": ""
+    },
+    "cmd_discard_lefts": {
+        "message": "Descartar abas à esquerda",
+        "description": ""
+    },
+    "cmd_discard_window": {
+        "message": "Descartar outras abas nesta janela",
+        "description": ""
+    },
+    "cmd_discard_other_windows": {
+        "message": "Descartar abas em outras janelas",
+        "description": ""
+    },
+    "cmd_whitelist_domain": {
+        "message": "Sempre manter abas para este site",
+        "description": ""
+    },
+    "cmd_move_previous": {
+        "message": "Mover para a aba a esquerda",
+        "description": ""
+    },
+    "cmd_move_next": {
+        "message": "Mover para a aba a direita",
+        "description": ""
+    },
+    "cmd_close": {
+        "message": "Fechar aba",
+        "description": ""
+    },
+    "blank_msg": {
+        "message": "Todas as abas desta janela foram descartadas! Clique em qualquer lugar para fechar esta janela.",
+        "description": ""
+    },
+    "blank_header": {
+        "message": "(Janela descartada)",
+        "description": ""
+    }
+}

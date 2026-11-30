@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="../icons/32.png" width="20" height="20" alt="">
+      <span class="brand-name">TabNap</span>
+    </div>
+    <div class="topbar-right">
+      <span class="status-pill" id="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-label">Active</span>
+      </span>
+      <button type="button" class="icon-btn" data-cmd="open-options" data-i18n="popup_open_options" data-i18n-value="title" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="deck">
+    <section class="meter-card" aria-label="Tab sleep status">
+      <div class="meter-top">
+        <div class="meter-stat">
+          <span class="meter-big accent" id="stat-sleep">0</span>
+          <span class="meter-label">sleeping</span>
+        </div>
+        <span class="meter-pct" id="stat-pct">0%</span>
+        <div class="meter-stat right">
+          <span class="meter-big" id="stat-awake">0</span>
+          <span class="meter-label">awake</span>
+        </div>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-fill" id="bar-sleep" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <button type="button" class="hero-btn popup-item" data-cmd="discard-tab" data-pref="popup.discard-tab" data-i18n-title="popup_shift_hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <span data-i18n="popup_discard_tab">Nap This Tab</span>
+    </button>
+
+    <section class="tile-grid" aria-label="Batch actions">
+      <div class="tile popup-item" data-pref="popup.discard-window">
+        <button type="button" class="tile-main" data-cmd="discard-window" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+          </svg>
+          <span data-i18n="popup_discard_window">This Window</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-window" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="window"></span>
+        </button>
+      </div>
+
+      <div class="tile popup-item" data-pref="popup.discard-tabs">
+        <button type="button" class="tile-main" data-cmd="discard-tabs" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span data-i18n="popup_discard_tabs">All Other Tabs</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-tabs" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="tabs"></span>
+        </button>
+      </div>
+
+      <div class="tile popup-item" data-pref="popup.discard-lefts">
+        <button type="button" class="tile-main" data-cmd="discard-lefts" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="11 18 5 12 11 6"/>
+          </svg>
+          <span data-i18n="popup_discard_lefts">Tabs to Left</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-lefts" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="lefts"></span>
+        </button>
+      </div>
+
+      <div class="tile popup-item" data-pref="popup.discard-rights">
+        <button type="button" class="tile-main" data-cmd="discard-rights" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="13 6 19 12 13 18"/>
+          </svg>
+          <span data-i18n="popup_discard_rights">Tabs to Right</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-rights" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="rights"></span>
+        </button>
+      </div>
+
+      <div class="tile popup-item" data-pref="popup.discard-tree">
+        <button type="button" class="tile-main" data-cmd="discard-tree" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="4" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="18" height="6" rx="1.5"/>
+          </svg>
+          <span data-i18n="popup_discard_tree">Tab Group</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-tree" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="tree"></span>
+        </button>
+      </div>
+
+      <div class="tile popup-item" data-pref="popup.discard-other-windows">
+        <button type="button" class="tile-main" data-cmd="discard-other-windows" data-i18n-title="popup_shift_hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="14" height="12" rx="2"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>
+          </svg>
+          <span data-i18n="popup_discard_other_windows">Other Windows</span>
+        </button>
+        <button type="button" class="tile-wake" data-cmd="release-other-windows" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="wake-count" data-count="other-windows"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel protect-panel mlt" id="protect-panel">
+      <div class="protect-head">
+        <span class="protect-title" data-i18n="popup_whitelist_desc">Keep Awake</span>
+        <span class="site-host" id="site-host">—</span>
+      </div>
+      <div class="protect-chips">
+        <label class="chip" id="allowed-wrap">
+          <input type="checkbox" id="allowed">
+          <span data-i18n="popup_allowed">This Tab</span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" data-cmd="whitelist-session">
+          <span data-i18n="popup_whitelist_session">Session</span>
+        </label>
+        <label class="chip" data-i18n-title="popup_whitelist_always_title">
+          <input type="checkbox" data-cmd="whitelist-domain">
+          <span data-i18n="popup_whitelist_always">Always</span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="foot-bar">
+      <label for="tmp_disable" class="foot-label" data-i18n="popup_tmp_disable">Auto-Nap</label>
+      <select id="tmp_disable" class="mini-select">
+        <option value="0" data-i18n="popup_tmp_0">On</option>
+        <option value="-1" data-i18n="popup_tmp_pause">Paused</option>
+        <option value="1" data-i18n="popup_tmp_1">1h</option>
+        <option value="6" data-i18n="popup_tmp_6">6h</option>
+        <option value="12" data-i18n="popup_tmp_12">12h</option>
+        <option value="24" data-i18n="popup_tmp_24">24h</option>
+      </select>
+    </footer>
+  </main>
+
+  <script type="module" src="index.mjs"></script>
+</body>
+</html>

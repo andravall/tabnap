@@ -1,0 +1,599 @@
+{
+  "app_description": {
+    "message": "Smart tab hibernation that keeps your browser fast and memory light."
+  },
+  "options_title": {
+    "message": "TabNap — Settings"
+  },
+  "options_list": {
+    "message": "example.com, news.ycombinator.com"
+  },
+  "options_list_domain": {
+    "message": "example.com, re:^https://app\\."
+  },
+  "options_list_trash": {
+    "message": "example.com@3d (blank = all)"
+  },
+  "options_discarding_options": {
+    "message": "Auto Discard"
+  },
+  "options_period01_a": {
+    "message": "Idle timeout"
+  },
+  "options_period02": {
+    "message": "Min inactive tabs"
+  },
+  "options_period04": {
+    "message": "Max per batch"
+  },
+  "options_url_based": {
+    "message": "Only discard matching domains / regex"
+  },
+  "options_url_based_tooltip": {
+    "message": "Example:<ul><li><code>example.com</code></li><li><code>re:^https://subdomain[ab]\\.example\\.com/&#36; </code></li></ul>"
+  },
+  "options_tab_context": {
+    "message": "Tab context menu (Firefox)"
+  },
+  "options_page_context": {
+    "message": "Page context menu"
+  },
+  "options_link_context": {
+    "message": "Link \"Open in Discarded Tab\""
+  },
+  "options_favicon": {
+    "message": "Dim favicon on discarded tabs"
+  },
+  "options_prepends": {
+    "message": "Title prefix symbol"
+  },
+  "options_discard_protected_on_close": {
+    "message": "Discard pinned or grouped tabs on close"
+  },
+  "options_startup_unpinned": {
+    "message": "Discard unpinned tabs on startup"
+  },
+  "options_startup_pinned": {
+    "message": "Discard pinned tabs on startup"
+  },
+  "options_startup_release_pinned": {
+    "message": "Wake pinned tabs on startup"
+  },
+  "options_release_next_tab": {
+    "message": "Auto-wake next tab"
+  },
+  "options_release_previous_tab": {
+    "message": "Auto-wake previous tab"
+  },
+  "options_memory": {
+    "message": "Memory ceiling (JS heap)"
+  },
+  "options_discarding_conditions": {
+    "message": "Protection"
+  },
+  "options_audio": {
+    "message": "Keep tabs playing media"
+  },
+  "options_paused": {
+    "message": "Keep tabs with paused media"
+  },
+  "options_pinned": {
+    "message": "Keep pinned tabs"
+  },
+  "options_split_view": {
+    "message": "Keep active split-view tabs"
+  },
+  "options_form": {
+    "message": "Keep tabs with unsaved forms"
+  },
+  "options_battery": {
+    "message": "Pause while plugged in"
+  },
+  "options_online": {
+    "message": "Pause when offline"
+  },
+  "options_notification_permission": {
+    "message": "Keep tabs with desktop notifications"
+  },
+  "options_idle": {
+    "message": "Discard only when computer is idle"
+  },
+  "options_idle_timeout": {
+    "message": "System idle threshold"
+  },
+  "options_exceptions": {
+    "message": "Exceptions"
+  },
+  "options_whitelist": {
+    "message": "Never discard matching domains or regex rules"
+  },
+  "options_whitelist_tooltip": {
+    "message": "A domain also covers its subdomains (e.g. example.com also covers www.example.com).<br>It is recommended to use the popup interface to modify this list. Use the \"Shift\" key while appending a rule from the popup interface to generate a regular expression rule.<br><br>Example:<ul><li><code>example.com</code></li><li><code>re:^https://subdomain[ab]\\.example\\.com/&#36; </code></li></ul>"
+  },
+  "options_left_click": {
+    "message": "Toolbar left-click action"
+  },
+  "options_click": {
+    "message": "Toolbar click action"
+  },
+  "options_click_popup": {
+    "message": "Open popup"
+  },
+  "options_click_discard_tab": {
+    "message": "Discard Tab"
+  },
+  "options_click_discard_tabs": {
+    "message": "Discard All Other Tabs"
+  },
+  "options_click_release_tabs": {
+    "message": "Release All Other Tabs"
+  },
+  "options_click_discard_window": {
+    "message": "Discard Other Tabs in This Window"
+  },
+  "options_click_release_window": {
+    "message": "Release Other Tabs in This Window"
+  },
+  "options_click_discard_other_windows": {
+    "message": "Discard Tabs in Other Windows"
+  },
+  "options_click_release_other_windows": {
+    "message": "Release Tabs in Other Windows"
+  },
+  "options_click_toggle_allowed": {
+    "message": "Toggle 'Keep Selected Tabs for This Session' option"
+  },
+  "options_misc": {
+    "message": "System"
+  },
+  "options_plugins": {
+    "message": "Plug-ins"
+  },
+  "options_plugin_dummy": {
+    "message": "Local dummy page replacement (beta)"
+  },
+  "options_plugin_blank": {
+    "message": "Blank placeholder for discarded windows"
+  },
+  "options_plugin_focus": {
+    "message": "Never discard tabs in active window"
+  },
+  "options_plugin_unloaded": {
+    "message": "Discard unloaded tabs on startup"
+  },
+  "options_plugin_trash01": {
+    "message": "Auto-close old discarded tabs"
+  },
+  "options_plugin_trash02": {
+    "message": "hrs"
+  },
+  "options_plugin_trash_unloaded": {
+    "message": "Include unloaded tabs"
+  },
+  "options_plugin_trash_whitelist": {
+    "message": "Only close matching URLs"
+  },
+  "options_plugin_trash_whitelist_tooltip": {
+    "message": "To use a custom time interval for a rule, add <code>@{number}{unit}</code> to the end. Valid units are (h)ours, (d)ays, (w)eeks, and (mo)nths.<br><br>Example:<ul><li><code>google.com@3d</code> will trash google.com URLs after three days</li></ul>"
+  },
+  "options_plugin_force": {
+    "message": "Immediately discard inactive hostnames"
+  },
+  "options_plugin_new": {
+    "message": "Discard new background tabs after load"
+  },
+  "options_plugin_youtube": {
+    "message": "Save YouTube timestamp before discard"
+  },
+  "options_plugin_group_collapse01": {
+    "message": "Discard collapsed tab groups"
+  },
+  "options_plugin_group_collapse02": {
+    "message": "min (0 = immediate)"
+  },
+  "options_plugin_group_collapse_exceptions_whitelist": {
+    "message": "Respect whitelists"
+  },
+  "options_plugin_group_collapse_exceptions_standard": {
+    "message": "Respect whitelists, media & forms"
+  },
+  "options_plugin_group_collapse_exceptions_none": {
+    "message": "Discard every tab"
+  },
+  "options_plugin_group_collapse_permission": {
+    "message": "Tab Groups permission denied."
+  },
+  "options_menu_visibility": {
+    "message": "Controls & Menus"
+  },
+  "options_popup_view": {
+    "message": "Popup"
+  },
+  "options_context_menu_view": {
+    "message": "Context"
+  },
+  "options_menu_item": {
+    "message": "Menu Item"
+  },
+  "options_item_discard_tab": {
+    "message": "Discard This Tab"
+  },
+  "options_item_discard_tree": {
+    "message": "Discard Tab Group"
+  },
+  "options_item_discard_window": {
+    "message": "Discard Other Tabs in This Window"
+  },
+  "options_item_discard_rights": {
+    "message": "Discard Tabs to the Right"
+  },
+  "options_item_discard_lefts": {
+    "message": "Discard Tabs to the Left"
+  },
+  "options_item_discard_other_windows": {
+    "message": "Discard Tabs in Other Windows"
+  },
+  "options_item_discard_tabs": {
+    "message": "Discard All Other Tabs"
+  },
+  "options_item_release_tab": {
+    "message": "Release Tab"
+  },
+  "options_item_release_tree": {
+    "message": "Release Tab Group"
+  },
+  "options_item_release_window": {
+    "message": "Release Other Tabs in This Window"
+  },
+  "options_item_release_rights": {
+    "message": "Release Tabs to the Right"
+  },
+  "options_item_release_lefts": {
+    "message": "Release Tabs to the Left"
+  },
+  "options_item_release_other_windows": {
+    "message": "Release Tabs in Other Windows"
+  },
+  "options_item_release_tabs": {
+    "message": "Release All Other Tabs"
+  },
+  "options_item_close_tab": {
+    "message": "Close Tab"
+  },
+  "options_item_close_tree": {
+    "message": "Close Discarded Tab Group"
+  },
+  "options_item_close_window": {
+    "message": "Close Discarded Tabs in This Window"
+  },
+  "options_item_close_rights": {
+    "message": "Close Discarded Tabs to the Right"
+  },
+  "options_item_close_lefts": {
+    "message": "Close Discarded Tabs to the Left"
+  },
+  "options_item_close_other_windows": {
+    "message": "Close Discarded Tabs in Other Windows"
+  },
+  "options_item_close_tabs": {
+    "message": "Close Discarded Tabs in All Windows"
+  },
+  "options_item_keep_tabs_session": {
+    "message": "Keep Tabs for This Session"
+  },
+  "options_item_keep_tabs_allow": {
+    "message": "Allow Tabs to Be Discarded"
+  },
+  "options_item_keep_tabs_whitelist": {
+    "message": "Always Keep Tabs for This Site"
+  },
+  "options_item_open_tab_then_discard": {
+    "message": "Open in New Discarded Tab (Link Context)"
+  },
+  "options_log": {
+    "message": "Debug logs"
+  },
+  "options_go_hidden": {
+    "message": "Discard hidden tabs"
+  },
+  "options_simultaneous_jobs": {
+    "message": "Simultaneous discard jobs"
+  },
+  "options_faqs": {
+    "message": "Open changelog on updates"
+  },
+  "options_reset": {
+    "message": "Factory Reset"
+  },
+  "options_import": {
+    "message": "Import"
+  },
+  "options_export": {
+    "message": "Export"
+  },
+  "options_save": {
+    "message": "Save Changes"
+  },
+  "options_save_msg": {
+    "message": "Saved"
+  },
+  "options_support": {
+    "message": "Support"
+  },
+  "options_favicon_delay": {
+    "message": "Favicon paint delay (ms)"
+  },
+  "options_read_more": {
+    "message": "Docs"
+  },
+  "options_save_notice": {
+    "message": "Please be sure to click the \"Save Options\" button at the bottom of this page once you have finished making changes."
+  },
+  "options_rate_desc": {
+    "message": "If you like to rate the extension, click"
+  },
+  "options_rate_btn": {
+    "message": "Rate it"
+  },
+  "options_managed_1": {
+    "message": "This extension has the ability to use managed storage, allowing domain administrators to preconfigure preferences."
+  },
+  "options_managed_2": {
+    "message": "Read more here."
+  },
+  "popup_discard_tab": {
+    "message": "Nap This Tab"
+  },
+  "popup_discard_tree": {
+    "message": "Tab Group"
+  },
+  "popup_discard_tabs": {
+    "message": "All Other Tabs"
+  },
+  "popup_discard_window": {
+    "message": "This Window"
+  },
+  "popup_discard_rights": {
+    "message": "Tabs to Right"
+  },
+  "popup_discard_lefts": {
+    "message": "Tabs to Left"
+  },
+  "popup_discard_other_windows": {
+    "message": "Other Windows"
+  },
+  "popup_move_previous": {
+    "message": "Left"
+  },
+  "popup_move_previous_title": {
+    "message": "Previous active tab"
+  },
+  "popup_close": {
+    "message": "Close"
+  },
+  "popup_close_title": {
+    "message": "Close tab and return to previous active tab"
+  },
+  "popup_move_next": {
+    "message": "Right"
+  },
+  "popup_move_next_title": {
+    "message": "Next active tab"
+  },
+  "popup_whitelist_desc": {
+    "message": "Keep Awake"
+  },
+  "popup_whitelist_always": {
+    "message": "Always"
+  },
+  "popup_whitelist_always_title": {
+    "message": "Click: keep domain · Shift+Click: keep exact URL"
+  },
+  "popup_whitelist_session": {
+    "message": "Session"
+  },
+  "popup_allowed": {
+    "message": "This Tab"
+  },
+  "popup_allowed_reset": {
+    "message": "Allow Discarding This Tab"
+  },
+  "popup_force_discard": {
+    "message": "Force Discard"
+  },
+  "popup_forced_hint": {
+    "message": "Ignores exception rules. Shift+Click to respect them."
+  },
+  "popup_open_options": {
+    "message": "Settings"
+  },
+  "popup_release": {
+    "message": "Wake tabs. Shift+Click to bypass cache."
+  },
+  "popup_release_close_hint": {
+    "message": "Click: wake discarded tabs · Alt+Click: close them"
+  },
+  "popup_shift_hint": {
+    "message": "Hold Shift to ignore exception rules."
+  },
+  "popup_tmp_disable": {
+    "message": "Auto-Nap"
+  },
+  "popup_tmp_0": {
+    "message": "On"
+  },
+  "popup_tmp_pause": {
+    "message": "Paused"
+  },
+  "popup_tmp_1": {
+    "message": "1h"
+  },
+  "popup_tmp_6": {
+    "message": "6h"
+  },
+  "popup_tmp_12": {
+    "message": "12h"
+  },
+  "popup_tmp_24": {
+    "message": "24h"
+  },
+  "bg_no_active_tab": {
+    "message": "No active tab is present"
+  },
+  "bg_msg_1": {
+    "message": "Auto-discarding is disabled for this tab"
+  },
+  "bg_msg_2": {
+    "message": "Auto-discarding is disabled for now"
+  },
+  "menu_discard_tab": {
+    "message": "Discard Tab"
+  },
+  "menu_discard_tree": {
+    "message": "Discard Tab Group"
+  },
+  "menu_discard_menu": {
+    "message": "Discard Tabs in This Window"
+  },
+  "menu_discard_tabs": {
+    "message": "Discard All Other Tabs"
+  },
+  "menu_discard_rights": {
+    "message": "Discard Tabs to the Right"
+  },
+  "menu_discard_lefts": {
+    "message": "Discard Tabs to the Left"
+  },
+  "menu_discard_window": {
+    "message": "Discard Other Tabs"
+  },
+  "menu_discard_other_windows": {
+    "message": "Discard Tabs in Other Windows"
+  },
+  "menu_release_tab": {
+    "message": "Release Tab"
+  },
+  "menu_release_tree": {
+    "message": "Release Tab Group"
+  },
+  "menu_release_menu": {
+    "message": "Release Tabs in This Window"
+  },
+  "menu_release_tabs": {
+    "message": "Release All Other Tabs"
+  },
+  "menu_release_rights": {
+    "message": "Release Tabs to the Right"
+  },
+  "menu_release_lefts": {
+    "message": "Release Tabs to the Left"
+  },
+  "menu_release_window": {
+    "message": "Release Other Tabs"
+  },
+  "menu_release_other_windows": {
+    "message": "Release Tabs in Other Windows"
+  },
+  "menu_close_tab": {
+    "message": "Close Tab"
+  },
+  "menu_close_tree": {
+    "message": "Close Discarded Tab Group"
+  },
+  "menu_close_window": {
+    "message": "Close Discarded Tabs in This Window"
+  },
+  "menu_close_rights": {
+    "message": "Close Discarded Tabs to the Right"
+  },
+  "menu_close_lefts": {
+    "message": "Close Discarded Tabs to the Left"
+  },
+  "menu_close_other_windows": {
+    "message": "Close Discarded Tabs in Other Windows"
+  },
+  "menu_close_tabs": {
+    "message": "Close Discarded Tabs in All Windows"
+  },
+  "menu_extra": {
+    "message": "Keep Tabs"
+  },
+  "menu_whitelist_domain": {
+    "message": "Always Keep Tabs for This Site"
+  },
+  "menu_open_tab_then_discard": {
+    "message": "Open in New Discarded Tab"
+  },
+  "menu_move_previous": {
+    "message": "Go to the Left Tab"
+  },
+  "menu_move_next": {
+    "message": "Go to the Right Tab"
+  },
+  "menu_close": {
+    "message": "Close Tab"
+  },
+  "menu_msg1": {
+    "message": "is added to the permanent whitelist"
+  },
+  "menu_msg5": {
+    "message": "is removed from the permanent whitelist"
+  },
+  "menu_msg4": {
+    "message": "is added to the session whitelist"
+  },
+  "menu_msg6": {
+    "message": "is removed from the session whitelist"
+  },
+  "menu_msg2": {
+    "message": "protocol is not supported"
+  },
+  "menu_msg3": {
+    "message": "Cannot discard the only not discarded tab in this window"
+  },
+  "menu_msg8": {
+    "message": "There is no discarded tab to close"
+  },
+  "cmd_discard_tab": {
+    "message": "Discard Tab"
+  },
+  "cmd_discard_tree": {
+    "message": "Discard Tab Group"
+  },
+  "cmd_discard_tabs": {
+    "message": "Discard All Other Tabs"
+  },
+  "cmd_discard_rights": {
+    "message": "Discard Tabs to the Right"
+  },
+  "cmd_discard_lefts": {
+    "message": "Discard Tabs to the Left"
+  },
+  "cmd_discard_window": {
+    "message": "Discard Other Tabs in This Window"
+  },
+  "cmd_discard_other_windows": {
+    "message": "Discard Tabs in Other Windows"
+  },
+  "cmd_whitelist_domain": {
+    "message": "Always Keep Tabs for This Site"
+  },
+  "cmd_move_previous": {
+    "message": "Go to the Left Tab"
+  },
+  "cmd_move_next": {
+    "message": "Go to the Right Tab"
+  },
+  "cmd_close": {
+    "message": "Close Tab"
+  },
+  "cmd_toggle_discarding": {
+    "message": "Pause/Resume Auto-Discarding"
+  },
+  "blank_msg": {
+    "message": "Window sleeping. Click anywhere to wake the last active tab."
+  },
+  "blank_header": {
+    "message": "(Sleeping Window)"
+  }
+}

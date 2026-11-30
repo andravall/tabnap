@@ -1,0 +1,467 @@
+'use strict';
+
+const isFirefox = /Firefox/.test(navigator.userAgent);
+const isEdge = /Edg\//.test(navigator.userAgent);
+
+// version label
+try {
+  const manifest = chrome.runtime.getManifest();
+  if (manifest && manifest.version) {
+    const verEl = document.getElementById('ext-version');
+    if (verEl) verEl.textContent = `v${manifest.version}`;
+  }
+}
+catch (e) {}
+
+// localization
+[...document.querySelectorAll('[data-i18n]')].forEach(e => {
+  const msg = chrome.i18n.getMessage(e.dataset.i18n);
+  if (!msg) return;
+  if (e.dataset.i18nHtml === 'true') {
+    e.innerHTML = msg;
+  }
+  else {
+    e[e.dataset.i18nValue || 'textContent'] = msg;
+  }
+});
+
+// hover tooltips; only for browsers without interest invoker support
+if (!Object.hasOwn(HTMLButtonElement.prototype, 'interestForElement')) {
+  const SHOW_DELAY = 300;
+  const HIDE_DELAY = 150;
+  [...document.querySelectorAll('.tooltip-wrap')].forEach(wrap => {
+    const btn = wrap.querySelector('.tooltip-button');
+    const tip = wrap.querySelector('.tooltip-content');
+    let timer;
+    const show = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!tip.matches(':popover-open')) tip.showPopover({source: btn});
+      }, SHOW_DELAY);
+    };
+    const hide = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (tip.matches(':popover-open')) tip.hidePopover();
+      }, HIDE_DELAY);
+    };
+    btn.addEventListener('mouseenter', show);
+    btn.addEventListener('mouseleave', hide);
+    btn.addEventListener('focusin', show);
+    btn.addEventListener('focusout', hide);
+    tip.addEventListener('mouseenter', () => clearTimeout(timer));
+  });
+}
+
+// memory & battery availability
+if (!window.performance || !window.performance.memory) {
+  document.getElementById('memory').classList.add('is-disabled');
+}
+if (!navigator.getBattery) {
+  document.getElementById('battery').classList.add('is-disabled');
+}
+
+// sidebar active section tracking
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && sections.length) {
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      }
+    }
+  }, {rootMargin: '-15% 0px -70% 0px'});
+  sections.forEach(s => io.observe(s));
+}
+
+// dirty state tracking
+document.querySelector('.content').addEventListener('input', () => {
+  document.body.classList.add('is-dirty');
+});
+document.querySelector('.content').addEventListener('change', () => {
+  document.body.classList.add('is-dirty');
+});
+
+const info = document.getElementById('info');
+
+const storage = prefs => new Promise(resolve => {
+  chrome.storage.managed.get(prefs, ps => {
+    chrome.storage.local.get(chrome.runtime.lastError ? prefs : ps || prefs, resolve);
+  });
+});
+
+const restore = () => storage({
+  'period': 10 * 60,
+  'number': 6,
+  'max.single.discard': 50,
+  'trash.period': 24,
+  'trash.unloaded': false,
+  'trash.whitelist-url': [],
+  'audio': true,
+  'paused': false,
+  'pinned': false,
+  'split-view': true,
+  'form': true,
+  'battery': false,
+  'online': false,
+  'notification.permission': false,
+  'page.context': false,
+  'tab.context': true,
+  'link.context': true,
+  'log': false,
+  'whitelist': [],
+  'whitelist-url': [],
+  'mode': 'time-based',
+  'click': 'click.popup',
+  'faqs': true,
+  'favicon': false,
+  'prepends': '💤',
+  'discard-protected-on-close': false,
+  'go-hidden': false,
+  'memory-enabled': false,
+  'memory-value': 60,
+  'simultaneous-jobs': 10,
+  'idle': false,
+  'idle-timeout': 5 * 60,
+  'startup-unpinned': false,
+  'startup-pinned': false,
+  'startup-release-pinned': false,
+  'force.hostnames': [],
+  /* plugins */
+  './plugins/dummy/core.js': false,
+  './plugins/blank/core.js': true,
+  './plugins/focus/core.js': false,
+  './plugins/trash/core.js': false,
+  './plugins/force/core.js': false,
+  './plugins/next/core.js': false,
+  './plugins/previous/core.js': false,
+  './plugins/new/core.js': false,
+  './plugins/unloaded/core.js': false,
+  './plugins/youtube/core.js': false,
+  './plugins/group-collapse/core.js': false,
+  'group-collapse.period': 10,
+  'group-collapse.exceptions': 'whitelist',
+  /* menu visibility */
+  'menu.discard-tab': true,
+  'menu.discard-tree': true,
+  'menu.discard-window': false,
+  'menu.discard-rights': false,
+  'menu.discard-lefts': false,
+  'menu.discard-other-windows': true,
+  'menu.discard-tabs': true,
+  'menu.auto-discardable': true,
+  'menu.allow-discardable': true,
+  'menu.whitelist-domain': true,
+  'menu.release-tab': false,
+  'menu.release-tree': false,
+  'menu.release-window': false,
+  'menu.release-rights': false,
+  'menu.release-lefts': false,
+  'menu.release-other-windows': false,
+  'menu.release-tabs': true,
+  'menu.close-tab': false,
+  'menu.close-tree': false,
+  'menu.close-window': false,
+  'menu.close-rights': false,
+  'menu.close-lefts': false,
+  'menu.close-other-windows': false,
+  'menu.close-tabs': false,
+  /* popup visibility */
+  'popup.discard-tab': true,
+  'popup.discard-tree': true,
+  'popup.discard-window': true,
+  'popup.discard-rights': true,
+  'popup.discard-lefts': true,
+  'popup.discard-other-windows': true,
+  'popup.discard-tabs': true
+}).then(prefs => {
+  chrome.permissions.contains({permissions: ['tabGroups']}).then(granted => {
+    if (granted === false) {
+      document.getElementById('./plugins/group-collapse/core.js').checked = false;
+    }
+  });
+  if (navigator.getBattery === undefined) {
+    document.getElementById('battery').classList.add('is-disabled');
+  }
+  document.getElementById('idle').checked = prefs.idle;
+  document.getElementById('idle-timeout').value = parseInt(prefs['idle-timeout'] / 60);
+  document.getElementById('favicon').checked = prefs.favicon;
+  document.getElementById('prepends').value = prefs.prepends;
+  document.getElementById('discard-protected-on-close').checked = prefs['discard-protected-on-close'];
+  document.getElementById('go-hidden').checked = prefs['go-hidden'];
+  document.getElementById('period').value = prefs.period === 0 ? 0 : Math.max(1, parseInt(prefs.period / 60));
+  document.getElementById('trash.period').value = prefs['trash.period'];
+  document.getElementById('trash.whitelist-url').value = prefs['trash.whitelist-url'].join(', ');
+  document.getElementById('trash.unloaded').checked = prefs['trash.unloaded'];
+  document.getElementById('number').value = prefs.number;
+  document.getElementById('max.single.discard').value = prefs['max.single.discard'];
+  document.getElementById('simultaneous-jobs').value = prefs['simultaneous-jobs'];
+  document.getElementById('audio').checked = prefs.audio;
+  document.getElementById('paused').checked = prefs.paused;
+  document.getElementById('pinned').checked = prefs.pinned;
+  document.getElementById('split-view').checked = prefs['split-view'];
+  document.getElementById('form').checked = prefs.form;
+  document.getElementById('battery_enabled').checked = prefs.battery;
+  document.getElementById('online').checked = prefs.online;
+  document.getElementById('notification.permission').checked = prefs['notification.permission'];
+  document.getElementById('page.context').checked = prefs['page.context'];
+  document.getElementById('tab.context').checked = prefs['tab.context'];
+  document.getElementById('link.context').checked = prefs['link.context'];
+  document.getElementById('log').checked = prefs.log;
+  document.getElementById('whitelist').value = prefs.whitelist.join(', ');
+  document.getElementById('whitelist-url').value = prefs['whitelist-url'].join(', ');
+  document.getElementById('force.hostnames').value = prefs['force.hostnames'].join(', ');
+  document.getElementById('memory-enabled').checked = prefs['memory-enabled'];
+  document.getElementById('memory-value').value = prefs['memory-value'];
+  document.getElementById('startup-unpinned').checked = prefs['startup-unpinned'];
+  document.getElementById('startup-pinned').checked = prefs['startup-pinned'];
+  document.getElementById('startup-release-pinned').checked = prefs['startup-release-pinned'];
+  document.getElementById('url-based').checked = prefs.mode === 'url-based';
+  document.getElementById('click').value = prefs.click;
+  document.getElementById('./plugins/dummy/core.js').checked = prefs['./plugins/dummy/core.js'];
+  document.getElementById('./plugins/blank/core.js').checked = prefs['./plugins/blank/core.js'];
+  document.getElementById('./plugins/focus/core.js').checked = prefs['./plugins/focus/core.js'];
+  document.getElementById('./plugins/trash/core.js').checked = prefs['./plugins/trash/core.js'];
+  document.getElementById('./plugins/force/core.js').checked = prefs['./plugins/force/core.js'];
+  document.getElementById('./plugins/next/core.js').checked = prefs['./plugins/next/core.js'];
+  document.getElementById('./plugins/previous/core.js').checked = prefs['./plugins/previous/core.js'];
+  document.getElementById('./plugins/new/core.js').checked = prefs['./plugins/new/core.js'];
+  document.getElementById('./plugins/unloaded/core.js').checked = prefs['./plugins/unloaded/core.js'];
+  document.getElementById('./plugins/youtube/core.js').checked = prefs['./plugins/youtube/core.js'];
+  document.getElementById('./plugins/group-collapse/core.js').checked = prefs['./plugins/group-collapse/core.js'];
+  document.getElementById('group-collapse.period').value = prefs['group-collapse.period'];
+  document.getElementById('group-collapse.exceptions').value = prefs['group-collapse.exceptions'];
+  /* menu visibility */
+  document.getElementById('menu.discard-tab').checked = prefs['menu.discard-tab'];
+  document.getElementById('menu.discard-tree').checked = prefs['menu.discard-tree'];
+  document.getElementById('menu.discard-window').checked = prefs['menu.discard-window'];
+  document.getElementById('menu.discard-rights').checked = prefs['menu.discard-rights'];
+  document.getElementById('menu.discard-lefts').checked = prefs['menu.discard-lefts'];
+  document.getElementById('menu.discard-other-windows').checked = prefs['menu.discard-other-windows'];
+  document.getElementById('menu.discard-tabs').checked = prefs['menu.discard-tabs'];
+  document.getElementById('menu.auto-discardable').checked = prefs['menu.auto-discardable'];
+  document.getElementById('menu.allow-discardable').checked = prefs['menu.allow-discardable'];
+  document.getElementById('menu.whitelist-domain').checked = prefs['menu.whitelist-domain'];
+  document.getElementById('menu.release-tab').checked = prefs['menu.release-tab'];
+  document.getElementById('menu.release-tree').checked = prefs['menu.release-tree'];
+  document.getElementById('menu.release-window').checked = prefs['menu.release-window'];
+  document.getElementById('menu.release-rights').checked = prefs['menu.release-rights'];
+  document.getElementById('menu.release-lefts').checked = prefs['menu.release-lefts'];
+  document.getElementById('menu.release-other-windows').checked = prefs['menu.release-other-windows'];
+  document.getElementById('menu.release-tabs').checked = prefs['menu.release-tabs'];
+  document.getElementById('menu.close-tab').checked = prefs['menu.close-tab'];
+  document.getElementById('menu.close-tree').checked = prefs['menu.close-tree'];
+  document.getElementById('menu.close-window').checked = prefs['menu.close-window'];
+  document.getElementById('menu.close-rights').checked = prefs['menu.close-rights'];
+  document.getElementById('menu.close-lefts').checked = prefs['menu.close-lefts'];
+  document.getElementById('menu.close-other-windows').checked = prefs['menu.close-other-windows'];
+  document.getElementById('menu.close-tabs').checked = prefs['menu.close-tabs'];
+  /* popup visibility */
+  document.getElementById('popup.discard-tab').checked = prefs['popup.discard-tab'];
+  document.getElementById('popup.discard-tree').checked = prefs['popup.discard-tree'];
+  document.getElementById('popup.discard-window').checked = prefs['popup.discard-window'];
+  document.getElementById('popup.discard-rights').checked = prefs['popup.discard-rights'];
+  document.getElementById('popup.discard-lefts').checked = prefs['popup.discard-lefts'];
+  document.getElementById('popup.discard-other-windows').checked = prefs['popup.discard-other-windows'];
+  document.getElementById('popup.discard-tabs').checked = prefs['popup.discard-tabs'];
+
+  document.body.classList.remove('is-dirty');
+});
+
+/* tabGroups optional permission */
+document.getElementById('./plugins/group-collapse/core.js').addEventListener('change', e => {
+  if (e.target.checked) {
+    chrome.permissions.request({permissions: ['tabGroups']}).then(granted => {
+      if (granted !== true) {
+        e.target.checked = false;
+        info.textContent = chrome.i18n.getMessage('options_plugin_group_collapse_permission');
+        window.setTimeout(() => info.textContent = '', 5000);
+      }
+    }, () => {
+      e.target.checked = false;
+      info.textContent = chrome.i18n.getMessage('options_plugin_group_collapse_permission');
+      window.setTimeout(() => info.textContent = '', 5000);
+    });
+  }
+  else {
+    chrome.permissions.remove({permissions: ['tabGroups']}, () => chrome.runtime.lastError);
+  }
+});
+
+const parseList = id => document.getElementById(id).value
+  .split(/[,\n]/)
+  .map(s => s.trim())
+  .map(s => s.startsWith('http') || s.startsWith('ftp') ? (new URL(s)).hostname : s)
+  .filter((h, i, l) => h && l.indexOf(h) === i);
+
+document.getElementById('save').addEventListener('click', () => {
+  let period = Math.max(Number(document.getElementById('period').value) * 60, 0);
+  if (period !== 0) {
+    period = Math.max(period, 60);
+  }
+  const number = Math.max(Number(document.getElementById('number').value), 0);
+  const mx = Math.max(Number(document.getElementById('max.single.discard').value), 1);
+  const trash = Math.max(Number(document.getElementById('trash.period').value), 1);
+
+  chrome.storage.local.set({
+    'idle': document.getElementById('idle').checked,
+    'idle-timeout': Math.max(1, Number(document.getElementById('idle-timeout').value)) * 60,
+    period,
+    number,
+    'max.single.discard': mx,
+    'trash.period': trash,
+    'trash.unloaded': document.getElementById('trash.unloaded').checked,
+    'mode': document.getElementById('url-based').checked ? 'url-based' : 'time-based',
+    'click': document.getElementById('click').value,
+    'audio': document.getElementById('audio').checked,
+    'paused': document.getElementById('paused').checked,
+    'pinned': document.getElementById('pinned').checked,
+    'split-view': document.getElementById('split-view').checked,
+    'form': document.getElementById('form').checked,
+    'battery': document.getElementById('battery_enabled').checked,
+    'online': document.getElementById('online').checked,
+    'notification.permission': document.getElementById('notification.permission').checked,
+    'page.context': document.getElementById('page.context').checked,
+    'tab.context': document.getElementById('tab.context').checked,
+    'link.context': document.getElementById('link.context').checked,
+    'log': document.getElementById('log').checked,
+    'favicon': document.getElementById('favicon').checked,
+    'prepends': document.getElementById('prepends').value,
+    'discard-protected-on-close': document.getElementById('discard-protected-on-close').checked,
+    'go-hidden': document.getElementById('go-hidden').checked,
+    'simultaneous-jobs': Math.max(1, Number(document.getElementById('simultaneous-jobs').value)),
+    'whitelist': parseList('whitelist'),
+    'whitelist-url': parseList('whitelist-url'),
+    'force.hostnames': parseList('force.hostnames'),
+    'memory-enabled': document.getElementById('memory-enabled').checked,
+    'memory-value': Math.max(10, Number(document.getElementById('memory-value').value)),
+    'startup-unpinned': document.getElementById('startup-unpinned').checked,
+    'startup-pinned': document.getElementById('startup-pinned').checked,
+    'startup-release-pinned': document.getElementById('startup-release-pinned').checked,
+    /* plugins */
+    './plugins/dummy/core.js': document.getElementById('./plugins/dummy/core.js').checked,
+    './plugins/blank/core.js': document.getElementById('./plugins/blank/core.js').checked,
+    './plugins/focus/core.js': document.getElementById('./plugins/focus/core.js').checked,
+    './plugins/trash/core.js': document.getElementById('./plugins/trash/core.js').checked,
+    'trash.whitelist-url': parseList('trash.whitelist-url'),
+    './plugins/force/core.js': document.getElementById('./plugins/force/core.js').checked,
+    './plugins/next/core.js': document.getElementById('./plugins/next/core.js').checked,
+    './plugins/previous/core.js': document.getElementById('./plugins/previous/core.js').checked,
+    './plugins/new/core.js': document.getElementById('./plugins/new/core.js').checked,
+    './plugins/unloaded/core.js': document.getElementById('./plugins/unloaded/core.js').checked,
+    './plugins/youtube/core.js': document.getElementById('./plugins/youtube/core.js').checked,
+    './plugins/group-collapse/core.js': document.getElementById('./plugins/group-collapse/core.js').checked,
+    'group-collapse.period': (() => {
+      const v = Number(document.getElementById('group-collapse.period').value);
+      return isNaN(v) ? 10 : Math.max(0, v);
+    })(),
+    'group-collapse.exceptions': document.getElementById('group-collapse.exceptions').value,
+    /* menu visibility */
+    'menu.discard-tab': document.getElementById('menu.discard-tab').checked,
+    'menu.discard-tree': document.getElementById('menu.discard-tree').checked,
+    'menu.discard-window': document.getElementById('menu.discard-window').checked,
+    'menu.discard-rights': document.getElementById('menu.discard-rights').checked,
+    'menu.discard-lefts': document.getElementById('menu.discard-lefts').checked,
+    'menu.discard-other-windows': document.getElementById('menu.discard-other-windows').checked,
+    'menu.discard-tabs': document.getElementById('menu.discard-tabs').checked,
+    'menu.auto-discardable': document.getElementById('menu.auto-discardable').checked,
+    'menu.allow-discardable': document.getElementById('menu.allow-discardable').checked,
+    'menu.whitelist-domain': document.getElementById('menu.whitelist-domain').checked,
+    'menu.release-tab': document.getElementById('menu.release-tab').checked,
+    'menu.release-tree': document.getElementById('menu.release-tree').checked,
+    'menu.release-window': document.getElementById('menu.release-window').checked,
+    'menu.release-rights': document.getElementById('menu.release-rights').checked,
+    'menu.release-lefts': document.getElementById('menu.release-lefts').checked,
+    'menu.release-other-windows': document.getElementById('menu.release-other-windows').checked,
+    'menu.release-tabs': document.getElementById('menu.release-tabs').checked,
+    'menu.close-tab': document.getElementById('menu.close-tab').checked,
+    'menu.close-tree': document.getElementById('menu.close-tree').checked,
+    'menu.close-window': document.getElementById('menu.close-window').checked,
+    'menu.close-rights': document.getElementById('menu.close-rights').checked,
+    'menu.close-lefts': document.getElementById('menu.close-lefts').checked,
+    'menu.close-other-windows': document.getElementById('menu.close-other-windows').checked,
+    'menu.close-tabs': document.getElementById('menu.close-tabs').checked,
+    /* popup visibility */
+    'popup.discard-tab': document.getElementById('popup.discard-tab').checked,
+    'popup.discard-tree': document.getElementById('popup.discard-tree').checked,
+    'popup.discard-window': document.getElementById('popup.discard-window').checked,
+    'popup.discard-rights': document.getElementById('popup.discard-rights').checked,
+    'popup.discard-lefts': document.getElementById('popup.discard-lefts').checked,
+    'popup.discard-other-windows': document.getElementById('popup.discard-other-windows').checked,
+    'popup.discard-tabs': document.getElementById('popup.discard-tabs').checked
+  }, () => {
+    info.textContent = chrome.i18n.getMessage('options_save_msg') || 'Saved';
+    restore();
+    window.setTimeout(() => info.textContent = '', 1500);
+  });
+});
+
+document.addEventListener('DOMContentLoaded', restore);
+
+// reset
+document.getElementById('reset').addEventListener('click', e => {
+  if (e.detail === 1) {
+    info.textContent = 'Double-click to reset';
+    window.setTimeout(() => info.textContent = '', 1500);
+  }
+  else {
+    chrome.storage.local.clear(() => {
+      chrome.runtime.reload();
+      window.close();
+    });
+  }
+});
+
+// export
+document.getElementById('export').addEventListener('click', () => {
+  chrome.storage.local.get(null, prefs => {
+    const text = JSON.stringify({
+      'chrome.storage.local': prefs
+    }, null, '  ');
+    const blob = new Blob([text], {type: 'application/json'});
+    const objectURL = URL.createObjectURL(blob);
+    Object.assign(document.createElement('a'), {
+      href: objectURL,
+      type: 'application/json',
+      download: 'tabnap-preferences.json'
+    }).dispatchEvent(new MouseEvent('click'));
+    setTimeout(() => URL.revokeObjectURL(objectURL));
+  });
+});
+
+// import
+document.getElementById('import').addEventListener('click', () => {
+  const fileInput = document.createElement('input');
+  fileInput.style.display = 'none';
+  fileInput.type = 'file';
+  fileInput.accept = '.json';
+  fileInput.acceptCharset = 'utf-8';
+
+  document.body.appendChild(fileInput);
+  fileInput.initialValue = fileInput.value;
+  fileInput.onchange = () => {
+    if (fileInput.value !== fileInput.initialValue) {
+      const file = fileInput.files[0];
+      if (file.size > 100e6) {
+        console.warn('100MB backup? I don\'t believe you.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = event => {
+        fileInput.remove();
+        const json = JSON.parse(event.target.result);
+        chrome.storage.local.clear(() => {
+          chrome.storage.local.set(json['chrome.storage.local'], () => {
+            chrome.runtime.reload();
+            window.close();
+          });
+        });
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+  };
+  fileInput.click();
+});
+
