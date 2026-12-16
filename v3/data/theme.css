@@ -37,6 +37,7 @@
   --radius-lg: 14px;
 
   color-scheme: light;
+  accent-color: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {

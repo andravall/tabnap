@@ -64,35 +64,62 @@ chrome.alarms.onAlarm.addListener(alarm => {
       };
 
       const parseInterval = value => {
-        if (value === undefined) {
+        if (!value || typeof value !== 'string') {
           return 0;
         }
-        const [, number, unit] = value.match(/(\d+)(\w+)?/);
-        return parseInt(number) * (units[unit] ?? 1);
+        const m = value.match(/^(\d+)(\w+)?$/);
+        if (!m) {
+          return 0;
+        }
+        return parseInt(m[1], 10) * (units[m[2]] ?? 1);
+      };
+
+      const safeRegexMatch = (pattern, text) => {
+        if (!pattern || pattern.length > 256) {
+          return false;
+        }
+        try {
+          return new RegExp(pattern).test(text);
+        }
+        catch {
+          return false;
+        }
       };
 
       const findInterval = (href, hostname, list) => {
         if (list.length === 0) {
           return prefs['trash.period'] * 60 * 60;
         }
-        return list.map(item => item.match(/^(?:(\w+):)?([^@]+)(?:@(\d+\w*))?/)).map(
-          ([, exprtype, expr, interval]) => {
-            if (
-              (exprtype === undefined && hostname.indexOf(expr) !== -1) ||
-              (exprtype === 're' && (new RegExp(expr)).test(href))
-            ) {
-              return parseInterval(interval) || prefs['trash.period'] * 60 * 60;
-            }
+        for (const item of list) {
+          if (typeof item !== 'string') continue;
+          const m = item.trim().match(/^(?:(\w+):)?([^@]+)(?:@(\d+\w*))?$/);
+          if (!m) continue;
+          const [, exprtype, expr, interval] = m;
+          if (
+            (exprtype === undefined && hostname.indexOf(expr) !== -1) ||
+            (exprtype === 're' && safeRegexMatch(expr, href))
+          ) {
+            const secs = parseInterval(interval) || prefs['trash.period'] * 60 * 60;
+            if (secs > 0) return secs;
           }
-        ).find(interval => interval > 0);
+        }
+        return undefined;
       };
 
       const keys = new Map();
       for (const tab of tbs) {
+        if (!tab.url) continue;
         if (keys.has(tab.url) === false) {
           if (prefs['trash.whitelist-url'].length) {
+            let hostname = '';
+            try {
+              hostname = new URL(tab.url).hostname;
+            }
+            catch {
+              continue;
+            }
             keys.set(tab.url, {
-              interval: findInterval(tab.url, new URL(tab.url).hostname, prefs['trash.whitelist-url']),
+              interval: findInterval(tab.url, hostname, prefs['trash.whitelist-url']),
               tabs: []
             });
           }

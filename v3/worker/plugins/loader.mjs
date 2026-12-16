@@ -21,7 +21,7 @@ const D = {
 };
 
 // this is used to interrupt an internal process from a plug-in
-const interrupts = D;
+const interrupts = {...D};
 
 const overwrite = (name, c) => {
   interrupts[name] = c;

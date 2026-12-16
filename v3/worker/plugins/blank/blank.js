@@ -6,8 +6,14 @@
 const args = new URLSearchParams(location.search);
 document.title = chrome.i18n.getMessage('blank_header') + ' ' + args.get('title');
 
+const SAFE_RASTER_DATA_ICON_RE =
+  /^data:image\/(png|jpeg|jpg|gif|webp|avif|bmp|x-icon|vnd\.microsoft\.icon)(?:;[^,]*)?,/i;
+
 const favicon = args.get('favicon');
-if (favicon) {
+if (
+  favicon &&
+  (favicon.startsWith('https://') || SAFE_RASTER_DATA_ICON_RE.test(favicon))
+) {
   const link = document.createElement('link');
   link.setAttribute('rel', 'icon');
   link.setAttribute('href', favicon);
@@ -15,7 +21,7 @@ if (favicon) {
 }
 
 chrome.runtime.onMessage.addListener(request => {
-  if (request.method === 'tab-is-active') {
+  if (request?.method === 'tab-is-active') {
     window.close();
   }
 });

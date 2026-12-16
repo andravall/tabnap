@@ -1,49 +1,88 @@
-import {log, query} from './core/utils.mjs';
+import {log} from './core/utils.mjs';
 import {prefs, storage} from './core/prefs.mjs';
 import {starters} from './core/startup.mjs';
 import {discard} from './core/discard.mjs';
-import {navigate} from './core/navigate.mjs';
 import './modes/number.mjs';
 import './menu.mjs';
 
-/*
-  remote access
+const ALLOWED_MANAGED_KEYS = new Set([
+  ...Object.keys(prefs),
+  'tmp_disable',
+  'force-discard',
+  'trash.interval',
+  'trash.period',
+  'trash.unloaded',
+  'trash.whitelist-url',
+  'startup-discarding-period',
+  'group-collapse.period',
+  'group-collapse.exceptions',
+  'force.hostnames',
+  'faqs',
+  './plugins/focus/core.js',
+  './plugins/trash/core.js',
+  './plugins/force/core.js',
+  './plugins/next/core.js',
+  './plugins/previous/core.js',
+  './plugins/blank/core.js',
+  './plugins/new/core.js',
+  './plugins/unloaded/core.js',
+  './plugins/youtube/core.js',
+  './plugins/group-collapse/core.js',
+]);
 
-  request = {
-    method: 'discard',
-    query, {}, // query to find tabs with chrome.tabs
-    forced: false // whether or not to filter pages
+const ALLOWED_SESSION_KEYS = new Set(['whitelist.session']);
+
+function isTrustedExtensionSender(sender) {
+  if (!sender || sender.id !== chrome.runtime.id) {
+    return false;
   }
-*/
+  const url = sender.url || sender.tab?.url || '';
+  return typeof url === 'string' && url.startsWith(chrome.runtime.getURL(''));
+}
 
-chrome.runtime.onMessageExternal.addListener((request, sender, resposne) => {
-  if (request.method === 'discard') {
-    log('onMessageExternal request received', request);
-
-    query(request.query).then((tbs = []) => {
-      if (request.forced !== true) {
-        tbs = tbs.filter(({url = '', discarded, active}) => (url.startsWith('http') ||
-          url.startsWith('ftp')) && !discarded && !active);
-      }
-      tbs.forEach(discard);
-
-      resposne(tbs.map(t => t.id));
-    });
-    return true;
+function filterAllowedKeys(input, allowlist) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return {};
   }
-});
+  const out = {};
+  for (const [k, v] of Object.entries(input)) {
+    if (allowlist.has(k)) {
+      out[k] = v;
+    }
+  }
+  return out;
+}
 
-chrome.runtime.onMessage.addListener((request, sender, resposne) => {
+chrome.runtime.onMessage.addListener((request, sender, response) => {
+  if (typeof request?.method !== 'string') return;
   log('onMessage request received', request);
   const {method} = request;
   if (method === 'discard.on.load') { // for links after initial load
-    discard(sender.tab);
+    const tab = sender?.tab;
+    if (
+      tab?.id &&
+      !tab.active &&
+      typeof tab.url === 'string' &&
+      /^(https?|ftp):/i.test(tab.url)
+    ) {
+      discard(tab);
+    }
+    return;
   }
-  else if (method === 'storage') {
-    Promise.all([
-      storage(request.managed || {}, 'managed'),
-      storage(request.session || {}, 'session')
-    ]).then(a => Object.assign(...a)).then(resposne);
+  if (!isTrustedExtensionSender(sender)) {
+    return;
+  }
+  if (method === 'storage') {
+    const managedQuery = filterAllowedKeys(request.managed, ALLOWED_MANAGED_KEYS);
+    const sessionQuery = filterAllowedKeys(request.session, ALLOWED_SESSION_KEYS);
+    const jobs = [];
+    if (Object.keys(managedQuery).length > 0) {
+      jobs.push(storage(managedQuery, 'managed'));
+    }
+    if (Object.keys(sessionQuery).length > 0) {
+      jobs.push(storage(sessionQuery, 'session'));
+    }
+    Promise.all(jobs).then(a => Object.assign({}, ...a)).then(response);
 
     return true;
   }
@@ -58,10 +97,12 @@ storage.on('click', () => popup());
 
 // idle timeout
 starters.push(() => {
-  chrome.idle.setDetectionInterval(prefs['idle-timeout']);
+  const interval = Math.max(15, Number(prefs['idle-timeout']) || 300);
+  chrome.idle.setDetectionInterval(interval);
 });
 storage.on('idle-timeout', () => {
-  chrome.idle.setDetectionInterval(prefs['idle-timeout']);
+  const interval = Math.max(15, Number(prefs['idle-timeout']) || 300);
+  chrome.idle.setDetectionInterval(interval);
 });
 
 // badge

@@ -202,6 +202,14 @@ body {
   transform: scale(0.985);
 }
 
+.hero-btn:disabled {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
 .hero-btn svg {
   width: 15px;
   height: 15px;
@@ -417,7 +425,7 @@ body {
 
 /* States */
 [data-disabled="true"] {
-  opacity: 0.38;
+  opacity: 0.62;
   pointer-events: none;
 }
 

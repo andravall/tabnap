@@ -70,18 +70,144 @@ const decode = async blob => {
   }
 };
 
+const MAX_FAVICON_BYTES = 512 * 1024;
+const FAVICON_TIMEOUT_MS = 2500;
+const MAX_REDIRECT_HOPS = 2;
+const RASTER_DATA_URL_RE = /^data:image\/(png|jpeg|jpg|gif|webp|avif|bmp|x-icon|vnd\.microsoft\.icon)(?:;[^,]*)?,/i;
+
+function isPrivateOrLocalHostname(hostname) {
+  const h = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+  if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local')) {
+    return true;
+  }
+  if (h === '::1' || h === '::' || h.startsWith('fe80:') || h.startsWith('fc') || h.startsWith('fd')) {
+    return true;
+  }
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(h)) {
+    const [a, b] = h.split('.').map(Number);
+    if (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 100 && b >= 64 && b <= 127)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isSafePublicHttpUrl(raw) {
+  try {
+    const parsed = new URL(String(raw || ''));
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return null;
+    }
+    if (parsed.username || parsed.password || isPrivateOrLocalHostname(parsed.hostname)) {
+      return null;
+    }
+    return parsed;
+  }
+  catch {
+    return null;
+  }
+}
+
+async function readBoundedBlob(res) {
+  const contentType = (res.headers?.get?.('content-type') || '').toLowerCase();
+  if (contentType.includes('image/svg+xml') || contentType.includes('text/html') || contentType.includes('application/xml')) {
+    throw new Error('unsupported favicon content type');
+  }
+  const declaredLen = Number(res.headers?.get?.('content-length') || 0);
+  if (Number.isFinite(declaredLen) && declaredLen > MAX_FAVICON_BYTES) {
+    throw new Error('favicon exceeds size limit');
+  }
+  if (res.body && typeof res.body.getReader === 'function') {
+    const reader = res.body.getReader();
+    const chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        if (value) {
+          total += value.byteLength;
+          if (total > MAX_FAVICON_BYTES) {
+            await reader.cancel().catch(() => {});
+            throw new Error('favicon exceeds size limit');
+          }
+          chunks.push(value);
+        }
+      }
+    }
+    finally {
+      reader.releaseLock();
+    }
+    return new Blob(chunks, {type: contentType.split(';')[0] || 'image/png'});
+  }
+  const buf = await res.arrayBuffer();
+  if (buf.byteLength > MAX_FAVICON_BYTES) {
+    throw new Error('favicon exceeds size limit');
+  }
+  return new Blob([buf], {type: contentType.split(';')[0] || 'image/png'});
+}
+
+async function fetchValidatedFavicon(href) {
+  let current = isSafePublicHttpUrl(href);
+  if (!current) {
+    throw new Error('blocked favicon url');
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FAVICON_TIMEOUT_MS);
+  try {
+    for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop++) {
+      const res = await fetch(current.href, {
+        credentials: 'omit',
+        redirect: 'manual',
+        signal: controller.signal
+      });
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers?.get?.('location');
+        if (!loc || hop === MAX_REDIRECT_HOPS) {
+          throw new Error('too many favicon redirects');
+        }
+        const nextUrl = isSafePublicHttpUrl(new URL(loc, current.href).href);
+        if (!nextUrl) {
+          throw new Error('blocked favicon redirect target');
+        }
+        current = nextUrl;
+        continue;
+      }
+      if (!res.ok) {
+        throw new Error('fetch error ' + res.status);
+      }
+      return await readBoundedBlob(res);
+    }
+    throw new Error('too many favicon redirects');
+  }
+  finally {
+    clearTimeout(timer);
+  }
+}
+
 const overlay = async href => {
-  if (!href) {
+  if (!href || typeof href !== 'string') {
     throw new Error('empty favicon');
   }
   try {
-    // a data url is read directly; anything else is fetched with the
-    // extension's own host permissions
-    const res = await fetch(href);
-    if (res.ok === false && href.startsWith('data:') === false) {
-      throw new Error('fetch error ' + res.status);
+    let blob;
+    if (href.startsWith('data:')) {
+      if (!RASTER_DATA_URL_RE.test(href) || href.length > MAX_FAVICON_BYTES * 2) {
+        throw new Error('unsupported data favicon');
+      }
+      blob = await readBoundedBlob(await fetch(href));
     }
-    const blob = await res.blob();
+    else {
+      blob = await fetchValidatedFavicon(href);
+    }
     return await paint(await decode(blob));
   }
   catch (e) {
