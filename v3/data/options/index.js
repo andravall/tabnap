@@ -1,5 +1,14 @@
 'use strict';
 
+if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+  chrome.storage.local.get(['tabnap.theme'], res => {
+    const mode = res && res['tabnap.theme'];
+    if (mode === 'light' || mode === 'dark') {
+      document.documentElement.dataset.theme = mode;
+    }
+  });
+}
+
 const isFirefox = /Firefox/.test(navigator.userAgent);
 const isEdge = /Edg\//.test(navigator.userAgent);
 

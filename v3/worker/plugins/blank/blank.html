@@ -14,28 +14,71 @@
       user-select: none;
     }
     .sleep-card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 32px 40px;
-      border-radius: var(--radius-lg);
+      padding: 32px 42px;
+      border-radius: 4px;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 2px 0 var(--scan);
       text-align: center;
-      max-width: 380px;
-      transition: border-color 140ms ease, transform 140ms ease;
+      max-width: 400px;
+      width: calc(100vw - 32px);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .sleep-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -6px;
+      height: 2px;
+      background: var(--scan);
+      opacity: 0;
+      pointer-events: none;
     }
     body:hover .sleep-card {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      border-color: var(--scan);
+      background-color: var(--surface-hover);
+    }
+    body:hover .sleep-card::after {
+      opacity: 0.85;
+      animation: blank-scan 1.1s ease-in-out forwards;
+    }
+    .stasis-c {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--scan);
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+    }
+    .stasis-c.tl { top: 6px; left: 6px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .stasis-c.tr { top: 6px; right: 6px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .stasis-c.bl { bottom: 6px; left: 6px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .stasis-c.br { bottom: 6px; right: 6px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+    .sleep-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--scan);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--scan-border);
+      background-color: var(--scan-soft);
     }
     .sleep-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--accent-soft);
-      color: var(--accent);
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--scan-border);
+      background-color: var(--scan-soft);
+      color: var(--scan);
       display: grid;
       place-items: center;
     }
@@ -45,15 +88,30 @@
     }
     p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+    @keyframes blank-scan {
+      0% { top: 0; opacity: 0.85; }
+      100% { top: 100%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body:hover .sleep-card::after {
+        animation: none;
+        opacity: 0;
+      }
     }
   </style>
 </head>
 <body>
   <div class="sleep-card">
+    <span class="stasis-c tl" aria-hidden="true"></span>
+    <span class="stasis-c tr" aria-hidden="true"></span>
+    <span class="stasis-c bl" aria-hidden="true"></span>
+    <span class="stasis-c br" aria-hidden="true"></span>
+    <span class="sleep-tag">TABNAP // STASIS</span>
     <div class="sleep-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>

@@ -1,5 +1,54 @@
 import {match} from '../../worker/core/utils.mjs';
 
+// theme sync + manual toggle
+const applyTheme = mode => {
+  if (mode === 'light' || mode === 'dark') {
+    document.documentElement.dataset.theme = mode;
+  }
+  else {
+    delete document.documentElement.dataset.theme;
+  }
+};
+
+const isCurrentlyDark = () => {
+  const cur = document.documentElement.dataset.theme;
+  if (cur === 'dark') return true;
+  if (cur === 'light') return false;
+  return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ?? false;
+};
+
+if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+  chrome.storage.local.get(['tabnap.theme'], res => {
+    if (res && typeof res['tabnap.theme'] === 'string') {
+      applyTheme(res['tabnap.theme']);
+    }
+  });
+}
+else {
+  try {
+    applyTheme(localStorage.getItem('tabnap.theme'));
+  }
+  catch {
+    // ignore preview storage errors
+  }
+}
+
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const next = isCurrentlyDark() ? 'light' : 'dark';
+  applyTheme(next);
+  if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+    chrome.storage.local.set({'tabnap.theme': next});
+  }
+  else {
+    try {
+      localStorage.setItem('tabnap.theme', next);
+    }
+    catch {
+      // ignore
+    }
+  }
+});
+
 // localization
 [...document.querySelectorAll('[data-i18n]')].forEach(e => {
   const msg = chrome.i18n.getMessage(e.dataset.i18n);
